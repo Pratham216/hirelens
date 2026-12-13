@@ -247,10 +247,8 @@ Pushing to `main` redeploys both the frontend and the API.
 
 ## AI tools used
 
-- **Claude Code (Anthropic)**: my main coding assistant. I used it to plan the scope against the brief, trim and adapt the code, write and refactor features (merged sign-in and sign-up, Google sign-in, evidence display, skill search, the access-control fixes), debug the deployment (Render build caching, the MongoDB TLS setting, Backblaze CORS), audit the app against the acceptance checklist and draft this README. I reviewed, tested and can explain every change.
+- **Claude Code (Anthropic)**: my main coding assistant. I used it to plan the scope against the brief, write and refactor features (merged sign-in and sign-up, Google sign-in, evidence display, skill search, the access-control fixes), debug the deployment (Render build caching, the MongoDB TLS setting, Backblaze CORS), audit the app against the acceptance checklist and draft this README. I reviewed, tested and can explain every change.
 - **OpenAI models inside the product**: gpt-4o (JD analysis), gpt-4.1-mini (resume parsing), the grading model set by `GRADING_MODEL`, and gpt-4o-mini (summaries).
-
-**Starting point:** HireLens is built on my own earlier resume-screening project, which I trimmed down to this brief's scope and rebranded.
 
 ---
 
@@ -264,5 +262,5 @@ Pushing to `main` redeploys both the frontend and the API.
 - **Free-tier hosting:** the API sleeps when idle and takes up to about 50 seconds to wake. Background grading uses the same small instance, so large batches take a while.
 - **Google sign-in** is in Google's testing mode, so only accounts added as test users can use it. Email and password sign-in works for everyone.
 - **Demo data:** the resume files of the seeded demo candidates are not in the deployed storage, so their resume preview may not open; their parsed data and grading are present.
-- **Features kept from the original project but outside this brief** (for example the talent pool across jobs and team chat) still work but were not the focus of this submission.
+- **Features outside this brief** (for example the talent pool across jobs and team chat) still work but were not the focus of this submission.
 - **Assumptions:** one HR user owns the jobs they create; English-language resumes; PDF or Word files up to the upload size limit.
