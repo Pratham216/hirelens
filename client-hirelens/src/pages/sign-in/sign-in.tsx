@@ -1,6 +1,6 @@
 import type React from "react";
 import { Controller } from "react-hook-form";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { SubmitButton } from "@/components/actions/action-composites";
 import { AuthCredentialsFields } from "@/components/forms/auth-credentials-fields";
 import { RememberMeCheckbox } from "@/components/forms/remember-me-checkbox";
@@ -64,8 +64,14 @@ const SignInForm: React.FC = () => {
         />
         <p className="text-center text-fg-muted text-xs">
           By continuing you accept our{" "}
-          <span className="font-medium text-fg">Terms &amp; Conditions</span>{" "}
-          and <span className="font-medium text-fg">Privacy Policy</span>.
+          <Link className="font-medium text-fg hover:underline" to={paths.terms()}>
+            Terms &amp; Conditions
+          </Link>{" "}
+          and{" "}
+          <Link className="font-medium text-fg hover:underline" to={paths.privacy()}>
+            Privacy Policy
+          </Link>
+          .
         </p>
       </form>
 

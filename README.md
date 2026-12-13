@@ -201,34 +201,20 @@ pnpm --filter server seed:demo you@example.com
 
 ## Environment variables
 
-### Server (`server/.env`)
+Copy the example files and fill them in. Every variable is listed there with a comment:
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `APP_ENV` | yes | `local`, `uat` or `prod` |
-| `PORT` | no | API port, default 8000 |
-| `MONGODB_URI` | yes | MongoDB connection string |
-| `REDIS_URL` | yes | Redis for the BullMQ queue |
-| `BULLMQ_PREFIX`, `BULLMQ_WORKERS` | no | Queue key prefix and worker count |
-| `ACCESS_TOKEN_SECRET`, `REFRESH_TOKEN_SECRET`, `SYSTEM_ADMIN_ACCESS_TOKEN_SECRET` | yes | JWT signing secrets (long random strings) |
-| `OPENAI_API_KEY` | yes | Parsing, grading and summaries |
-| `GRADING_MODEL` | no | Override the grading model |
-| `CORS_ORIGIN` | yes | Allowed frontend origin(s), comma-separated |
-| `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME` | prod | Sending sign-up and password-reset codes |
-| `ALLOW_REAL_EMAIL_IN_LOCAL` | no | Set to `1` to really send emails in local mode (otherwise codes are only logged) |
-| `GOOGLE_CLIENT_ID` | no | Enables Sign in with Google |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | yes | Object storage credentials (any S3-compatible provider) |
-| `AWS_REGION`, `S3_BUCKET_NAME`, `S3_ENDPOINT_URL` | yes | Bucket location. `S3_ENDPOINT_URL` points at the local mock or a non-AWS provider |
-| `TRUST_PROXY_HOPS` | no | Number of proxies in front of the API (2 on Cloudflare + Render) |
-| `DOCUMENTDB_SSL`, `DOCUMENTDB_SSL_CA_PATH` | no | Only for AWS DocumentDB; leave unset for MongoDB/Atlas |
+- **API:** [`server/.env.example`](server/.env.example) → `server/.env`
+- **Frontend:** [`client-hirelens/.env.example`](client-hirelens/.env.example) → `client-hirelens/.env`
 
-### Frontend (`client-hirelens/.env`)
+The ones you must set to run it:
 
-| Variable | Purpose |
-|---|---|
-| `VITE_API_URL` | API base URL, e.g. `http://localhost:8000`; `same-origin` when served behind the Pages Function |
-| `VITE_APP_ENV` | `local` or `prod` |
-| `VITE_GOOGLE_CLIENT_ID` | Public Google OAuth client ID (optional) |
+- `MONGODB_URI` and `REDIS_URL`: database and queue.
+- `OPENAI_API_KEY`: resume parsing, grading and summaries.
+- `ACCESS_TOKEN_SECRET`, `REFRESH_TOKEN_SECRET`, `SYSTEM_ADMIN_ACCESS_TOKEN_SECRET`: any long random strings.
+- `AWS_*`, `S3_BUCKET_NAME`, `S3_ENDPOINT_URL`: file storage (the defaults in the example work with the local mock).
+- `VITE_API_URL` (frontend): where the API runs, e.g. `http://localhost:8000`.
+
+Optional: `GOOGLE_CLIENT_ID` / `VITE_GOOGLE_CLIENT_ID` for Google sign-in, and `BREVO_*` to send real sign-in emails (in local mode the codes are printed in the server log instead).
 
 ---
 

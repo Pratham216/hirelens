@@ -1,5 +1,7 @@
 export const paths = {
   home: () => "/",
+  privacy: () => "/privacy",
+  terms: () => "/terms",
   signIn: () => "/signin",
   signUp: () => "/signup",
   forgotPassword: () => "/forgotpassword",

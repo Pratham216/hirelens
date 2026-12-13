@@ -15,6 +15,7 @@ import {
   resolveJobLocation,
 } from "@/utils/format/location";
 import { getJobTitle } from "@/utils/validate/fields";
+import { JobDeleteAction } from "./job-delete-action";
 import { JobHeaderStatusActions } from "./job-header-status-actions";
 import { JobHeaderTransferBadges } from "./job-header-transfer-badges";
 
@@ -113,6 +114,12 @@ const JobHeader: React.FC<JobHeaderProps> = ({
                 handleJobStatusChange={handleJobStatusChange}
                 isDrawerOpen={isDrawerOpen}
                 jobDetails={jobDetails}
+              />
+              <JobDeleteAction
+                jobId={jobDetails._id}
+                jobTitle={
+                  jobDetails.title || jobDetails.jobTitle || jobDetails.job_title
+                }
               />
             </div>
           ) : null}

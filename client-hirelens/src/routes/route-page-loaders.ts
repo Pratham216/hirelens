@@ -22,5 +22,9 @@ export const loadNotFoundPage = () =>
   import("@/pages/not-found/not-found-page");
 export const loadOtpPage = () => import("@/pages/otp-page/otp-page");
 export const loadHomePage = () => import("@/pages/home/home-page");
+export const loadPrivacyPage = () =>
+  import("@/pages/legal/legal-page").then((m) => ({ default: m.PrivacyPage }));
+export const loadTermsPage = () =>
+  import("@/pages/legal/legal-page").then((m) => ({ default: m.TermsPage }));
 export const loadSignIn = () => import("@/pages/sign-in/sign-in");
 export const loadTalentPool = () => import("@/pages/talent-pool/talent-pool");

@@ -21,6 +21,8 @@ import {
   loadFinalPreview,
   loadForgotPassword,
   loadHomePage,
+  loadPrivacyPage,
+  loadTermsPage,
   loadScreeningCriteria,
   loadJdUpload,
   loadJobMoreDetails,
@@ -50,6 +52,14 @@ const AppRoutes: React.FC = () => {
         <Route
           element={<LazyRoute factory={loadHomePage} />}
           path={paths.home()}
+        />
+        <Route
+          element={<LazyRoute factory={loadPrivacyPage} />}
+          path={paths.privacy()}
+        />
+        <Route
+          element={<LazyRoute factory={loadTermsPage} />}
+          path={paths.terms()}
         />
         <Route element={<AuthShell />}>
           <Route
