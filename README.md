@@ -248,6 +248,6 @@ Pushing to `main` redeploys both the frontend and the API.
 - **Duplicate detection** is by email, by person within one upload batch, and by file name, not by comparing resume content.
 - **AI accuracy:** extraction and ratings can be wrong, especially for unusual resume layouts or scanned PDFs. That is why the evidence is shown next to every rating.
 - **Free-tier hosting:** the API sleeps when idle and takes up to about 50 seconds to wake. Background grading uses the same small instance, so large batches take a while.
-- **Demo data:** the resume files of the seeded demo candidates are not in the deployed storage, so their resume preview may not open; their parsed data and grading are present.
+- **Demo data:** the demo candidates and their resume PDFs are synthetic (made-up people and companies).
 - **Features outside this brief** (for example the talent pool across jobs and team chat) still work but were not the focus of this submission.
 - **Assumptions:** one HR user owns the jobs they create; English-language resumes; PDF or Word files up to the upload size limit.
