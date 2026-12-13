@@ -99,11 +99,25 @@ export function getProfileDetails(
     {}) as ProfileDetails;
 }
 
+/** Drop repeats that differ only by case or spacing, keeping the first spelling. */
+export function uniqueSkills(skills: readonly (string | null | undefined)[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of skills) {
+    const skill = (raw ?? "").trim();
+    const key = skill.toLowerCase().replace(/\s+/g, " ");
+    if (skill && !seen.has(key)) {
+      seen.add(key);
+      out.push(skill);
+    }
+  }
+  return out;
+}
+
 export function getTopTechnicalSkills(
   profileDetails: ProfileDetails
 ): string[] {
-  const skills = profileDetails?.technical_skill ?? [];
-  return skills.slice(0, 6);
+  return uniqueSkills(profileDetails?.technical_skill ?? []).slice(0, 6);
 }
 
 export function getBasicDetails(data: ApiData) {

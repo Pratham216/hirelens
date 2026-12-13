@@ -8,6 +8,7 @@ import {
   getProfileDetails,
   getScreeningQuestions,
   getTopTechnicalSkills,
+  uniqueSkills,
 } from "@/services/candidate-profile/transform-candidate-data-extractors.util";
 import {
   getAiInterviewDetails,
@@ -65,10 +66,11 @@ const transformApiResponseToCandidateData = (
     mobile,
     summary: profileDetails?.summary || "",
     skills: getTopTechnicalSkills(profileDetails),
-    extractedSkills:
+    extractedSkills: uniqueSkills(
       profileDetails?.technical_skill ??
-      (data as { technicalSkill?: string[] }).technicalSkill ??
-      [],
+        (data as { technicalSkill?: string[] }).technicalSkill ??
+        []
+    ),
     hrEditedFields: (data as { hrEditedFields?: string[] }).hrEditedFields,
     interviewQuestions: (
       data as { interviewQuestions?: CandidateData["interviewQuestions"] }

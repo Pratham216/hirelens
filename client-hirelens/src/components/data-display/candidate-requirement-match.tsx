@@ -1,6 +1,6 @@
 import { cn } from "@hirelens/client-utils/cn";
 import { useQueryClient } from "@tanstack/react-query";
-import { Check, CheckCheck, X } from "lucide-react";
+import { Check, CheckCheck, Minus, X } from "lucide-react";
 import { useState } from "react";
 import {
   correctionErrorMessage,
@@ -11,7 +11,7 @@ import type { SkillCategory, SkillItem } from "@/types/candidate-profile";
 import { getSkillDisplayText } from "@/utils/format/jd-format";
 import { getSkillKey } from "@/utils/map/params";
 
-type Verdict = "exceeds" | "meets" | "notMeet";
+type Verdict = "exceeds" | "meets" | "partial" | "notMeet";
 
 const VERDICT: Record<
   Verdict,
@@ -31,6 +31,13 @@ const VERDICT: Record<
     pill: "text-signal-700",
     bar: "bg-signal-500",
   },
+  partial: {
+    label: "Partial",
+    Icon: Minus,
+    icon: "bg-warning-50 text-warning-600 ring-warning-100",
+    pill: "text-warning-700",
+    bar: "bg-warning-400",
+  },
   notMeet: {
     label: "Missing",
     Icon: X,
@@ -40,7 +47,7 @@ const VERDICT: Record<
   },
 };
 
-const ORDER: Verdict[] = ["exceeds", "meets", "notMeet"];
+const ORDER: Verdict[] = ["exceeds", "meets", "partial", "notMeet"];
 
 interface Group {
   key: string;
@@ -50,9 +57,19 @@ interface Group {
 }
 
 function rowsOf(skills: SkillCategory) {
-  return ORDER.flatMap((verdict) =>
-    (skills?.[verdict] ?? []).map((item: SkillItem) => ({ verdict, item }))
+  // The API groups Partial with Does Not Meet; show it as its own verdict.
+  const buckets: Verdict[] = ["exceeds", "meets", "notMeet"];
+  const rows = buckets.flatMap((bucket) =>
+    (skills?.[bucket as "exceeds" | "meets" | "notMeet"] ?? []).map(
+      (item: SkillItem) => ({
+        verdict: (bucket === "notMeet" && item.criteria === "Partial"
+          ? "partial"
+          : bucket) as Verdict,
+        item,
+      })
+    )
   );
+  return ORDER.flatMap((verdict) => rows.filter((r) => r.verdict === verdict));
 }
 
 function SkillEvidence({ item }: { item: SkillItem }) {
@@ -175,7 +192,9 @@ function GroupBlock({
 }: Omit<Group, "key"> & { candidateId?: string }) {
   const rows = rowsOf(skills);
   const total = rows.length;
-  const met = rows.filter((r) => r.verdict !== "notMeet").length;
+  const met = rows.filter(
+    (r) => r.verdict === "exceeds" || r.verdict === "meets"
+  ).length;
 
   return (
     <div className="py-5 first:pt-0 last:pb-0">

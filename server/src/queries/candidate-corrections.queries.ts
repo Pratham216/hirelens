@@ -99,7 +99,15 @@ export async function updateCandidateDetails(
     fields.push("experience");
   }
   if (body.skills !== undefined) {
-    const skills = [...new Set(body.skills)];
+    const seen = new Set<string>();
+    const skills = body.skills.filter((skill) => {
+      const key = skill.trim().toLowerCase().replace(/\s+/g, " ");
+      if (!key || seen.has(key)) {
+        return false;
+      }
+      seen.add(key);
+      return true;
+    });
     set.technicalSkill = skills;
     set["cvGrading.profile_details.technical_skill"] = skills;
     fields.push("skills");

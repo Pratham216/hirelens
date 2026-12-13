@@ -47,6 +47,22 @@ export const updateApplicationCvGrading = (
   responseData: CVGradingResponseData,
   totalMarks: number
 ): void => {
+  if (Array.isArray(responseData.profile_details?.technical_skill)) {
+    // The parser often lists the same skill in different cases ("Redis", "redis").
+    const seen = new Set<string>();
+    responseData.profile_details.technical_skill =
+      responseData.profile_details.technical_skill.filter((skill) => {
+        const key = String(skill ?? "")
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, " ");
+        if (!key || seen.has(key)) {
+          return false;
+        }
+        seen.add(key);
+        return true;
+      });
+  }
   application.cvGrading = responseData as typeof application.cvGrading;
   application.currentDesignation =
     responseData.profile_details?.current_designation || "";
