@@ -38,7 +38,11 @@ services:
       - key: BREVO_SENDER_NAME
         value: HireLens
       - key: AWS_REGION
-        value: auto
+        value: us-east-005
+      - key: S3_ENDPOINT_URL
+        value: https://s3.us-east-005.backblazeb2.com
+      - key: S3_BUCKET_NAME
+        value: hirelens-resumes-pb
       - key: GOOGLE_CLIENT_ID
         value: 478160782293-hn4sb2cdpaasld8rf8fc11k60ti376hk.apps.googleusercontent.com
       # Filled in by you in the dashboard:
@@ -51,10 +55,6 @@ services:
       - key: BREVO_API_KEY
         sync: false
       - key: BREVO_SENDER_EMAIL
-        sync: false
-      - key: S3_ENDPOINT_URL
-        sync: false
-      - key: S3_BUCKET_NAME
         sync: false
       - key: AWS_ACCESS_KEY_ID
         sync: false
