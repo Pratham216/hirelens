@@ -1,0 +1,40 @@
+{
+  "name": "@hirelens/client-utils",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./analytics": "./src/analytics.ts",
+    "./app-form": "./src/app-form.ts",
+    "./cn": "./src/cn.ts",
+    "./console": "./src/console.ts",
+    "./create-posthog-options": "./src/create-posthog-options.ts",
+    "./error-handlers": "./src/error-handlers.ts",
+    "./fetch-external": "./src/fetch-external.ts",
+    "./form-field": "./src/form-field.tsx",
+    "./notify": "./src/notify.ts",
+    "./sleep": "./src/sleep.ts",
+    "./use-abort-holder": "./src/use-abort-holder.ts",
+    "./use-dismissable-menu": "./src/use-dismissable-menu.ts",
+    "./use-otp-timer": "./src/use-otp-timer.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.9.1",
+    "clsx": "^2.1.1",
+    "react-hook-form": "^7.87.0",
+    "react-hot-toast": "^2.6.0",
+    "tailwind-merge": "^3.6.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "usehooks-ts": "^3.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.0"
+  }
+}

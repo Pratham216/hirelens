@@ -1,0 +1,15 @@
+{
+  "name": "hirelens",
+  "version": "1.0.0",
+  "description": "HireLens: AI-assisted resume screening",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev --filter=server --filter=client-hirelens",
+    "build": "turbo build",
+    "check-types": "turbo check-types"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "devDependencies": {
+    "turbo": "^2.10.12"
+  }
+}

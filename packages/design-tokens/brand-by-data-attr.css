@@ -1,0 +1,14 @@
+[data-brand="hirelens"] {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #3b8ff5;
+  --color-brand-500: #1577f1;
+  --color-brand-600: #1160c4;
+  --color-brand-700: #0d4a97;
+  --color-brand-800: #09346a;
+  --color-brand-900: #051e3d;
+  --color-surface-muted: #f9fafb;
+  --radius-button: 9999px;
+}

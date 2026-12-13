@@ -1,0 +1,5 @@
+@import "../../../client-hirelens/src/index.css";
+
+@utility transition-width {
+  transition-property: width;
+}

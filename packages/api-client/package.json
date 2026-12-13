@@ -1,0 +1,31 @@
+{
+  "name": "@hirelens/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./app-mutations": "./src/app-mutations.ts",
+    "./axios-helpers": "./src/axios-helpers.ts",
+    "./create-api-client": "./src/create-api-client.ts",
+    "./create-cookie-auth-session": "./src/create-cookie-auth-session.ts",
+    "./create-query-client": "./src/create-query-client.ts",
+    "./create-query-key-factory": "./src/create-query-key-factory.ts",
+    "./create-s3-upload": "./src/create-s3-upload.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hirelens/contracts": "workspace:*",
+    "axios": "^1.20.0",
+    "js-cookie": "^3.0.8"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.102.8",
+    "@types/js-cookie": "^3.0.6",
+    "typescript": "~5.9.3"
+  }
+}

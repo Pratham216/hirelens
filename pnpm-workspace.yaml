@@ -1,0 +1,21 @@
+packages:
+  - client-hirelens
+  - server
+  - packages/api-client
+  - packages/contracts
+  - packages/design-tokens
+  - packages/geo-data
+  - packages/shared-utils
+  - packages/client-utils
+  - packages/realtime
+  - packages/ui
+
+allowBuilds:
+  '@posthog/cli': true
+  bcrypt: true
+  core-js: true
+  esbuild: true
+  msgpackr-extract: true
+
+overrides:
+  pdfjs-dist: 6.2.108

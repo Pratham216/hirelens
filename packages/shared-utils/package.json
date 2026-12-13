@@ -1,0 +1,24 @@
+{
+  "name": "@hirelens/shared-utils",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./can-parse-url": "./src/can-parse-url.ts",
+    "./date-utils": "./src/date-utils.ts",
+    "./escape-regexp": "./src/escape-regexp.ts",
+    "./location": "./src/location.ts",
+    "./money": "./src/money.ts",
+    "./name-initials": "./src/name-initials.ts",
+    "./normalize-mobile-numbers": "./src/normalize-mobile-numbers.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

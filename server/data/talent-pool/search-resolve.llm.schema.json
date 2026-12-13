@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title_ids",
+    "department_ids",
+    "sub_departments",
+    "specializations",
+    "industry_ids",
+    "sub_industry_ids",
+    "company_sectors",
+    "seniority_levels",
+    "cities",
+    "skills",
+    "unmapped_terms",
+    "notes"
+  ],
+  "properties": {
+    "title_ids": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "department_ids": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "sub_departments": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "specializations": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "industry_ids": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "sub_industry_ids": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "company_sectors": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "seniority_levels": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "cities": { "type": "array", "items": { "$ref": "#/$defs/tag" } },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["term", "variants", "source_field", "from_term", "reason"],
+        "properties": {
+          "term": { "type": "string" },
+          "variants": { "type": "array", "items": { "type": "string" } },
+          "source_field": { "$ref": "#/$defs/source_field" },
+          "from_term": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "unmapped_terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["term", "source_field"],
+        "properties": {
+          "term": { "type": "string" },
+          "source_field": { "$ref": "#/$defs/source_field" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "source_field": {
+      "type": "string",
+      "enum": [
+        "jobTitles",
+        "locations",
+        "mustHaveSkills",
+        "importantSkills",
+        "goodToHaveSkills"
+      ]
+    },
+    "tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source_field", "from_term", "origin", "reason"],
+      "properties": {
+        "value": { "type": "string" },
+        "source_field": { "$ref": "#/$defs/source_field" },
+        "from_term": { "type": "string" },
+        "origin": { "type": "string", "enum": ["typed", "expanded"] },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

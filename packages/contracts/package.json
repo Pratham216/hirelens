@@ -1,0 +1,62 @@
+{
+  "name": "@hirelens/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./realtime-events": "./src/realtime-events.type.ts",
+    "./realtime-rooms": "./src/realtime-rooms.util.ts",
+    "./auth": "./src/auth.type.ts",
+    "./notifications": "./src/notifications.type.ts",
+    "./screening": "./src/screening.type.ts",
+    "./chat-events": "./src/chat-events.type.ts",
+    "./chat-socket-schema": "./src/chat-socket.schema.ts",
+    "./processing-progress": "./src/processing-progress.schema.ts",
+    "./hiring-stages": "./src/hiring-stages.ts",
+    "./rest-auth": "./src/rest/auth.dto.ts",
+    "./rest-jobs": "./src/rest/jobs.dto.ts",
+    "./rest-applications": "./src/rest/applications.dto.ts",
+    "./rest-dashboard": "./src/rest/dashboard.dto.ts",
+    "./rest-engagement": "./src/rest/rest-engagement.dto.ts",
+    "./rest-interview": "./src/rest/interview.dto.ts",
+    "./rest-resume": "./src/rest/resume.dto.ts",
+    "./rest-resume-share": "./src/rest/resume-share.dto.ts",
+    "./rest-onboarding": "./src/rest/onboarding.dto.ts",
+    "./rest-candidate": "./src/rest/candidate.dto.ts",
+    "./rest-chat": "./src/rest/chat.dto.ts",
+    "./rest-chat-responses": "./src/rest/rest-chat.dto.ts",
+    "./rest-cron": "./src/rest/cron.dto.ts",
+    "./rest-cron-responses": "./src/rest/rest-cron.dto.ts",
+    "./rest-org-admin": "./src/rest/org-admin.dto.ts",
+    "./rest-pearch-admin": "./src/rest/pearch-admin.dto.ts",
+    "./rest-login-activity-admin": "./src/rest/login-activity-admin.dto.ts",
+    "./rest-docx": "./src/rest/docx.dto.ts",
+    "./rest-email": "./src/rest/email.schema.ts",
+    "./rest-public": "./src/rest/public.dto.ts",
+    "./rest-reminders": "./src/rest/reminders.dto.ts",
+    "./rest-reminders-responses": "./src/rest/rest-reminders.dto.ts",
+    "./rest-system-admin": "./src/rest/system-admin.dto.ts",
+    "./rest-tasks": "./src/rest/tasks.dto.ts",
+    "./rest-hr-profile": "./src/rest/rest-hr-profile.dto.ts",
+    "./rest-jobs-reads": "./src/rest/rest-jobs-reads.dto.ts",
+    "./rest-resume-score": "./src/rest/rest-resume-score.dto.ts",
+    "./rest-sourcing": "./src/rest/rest-sourcing.dto.ts",
+    "./rest-jd-generation": "./src/rest/rest-jd-generation.dto.ts",
+    "./rest-preferences": "./src/rest/rest-preferences.dto.ts",
+    "./rest-misc": "./src/rest/rest-misc.dto.ts",
+    "./rest-pagination": "./src/rest/pagination.dto.ts",
+    "./rest-talent-pool": "./src/rest/talent-pool.dto.ts",
+    "./rest-talent-pool-search": "./src/rest/talent-pool-search.dto.ts",
+    "./rest-talent-pool-comment": "./src/rest/talent-pool-comment.dto.ts",
+    "./rest-talent-pool-add-to-ats": "./src/rest/talent-pool-add-to-ats.dto.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.2"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

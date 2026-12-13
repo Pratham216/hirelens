@@ -1,0 +1,1014 @@
+{
+  "type": "object",
+  "properties": {
+    "candidate_name": {
+      "type": ["string", "null"]
+    },
+    "candidate_email": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "candidate_phone": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "current_locations_tentative": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": ["string", "null"]
+          },
+          "city": {
+            "type": ["string", "null"]
+          },
+          "state": {
+            "type": ["string", "null"]
+          },
+          "tier": {
+            "type": ["string", "null"],
+            "enum": ["T1", "T2", "T3", null]
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "signal_used": {
+            "type": "string",
+            "enum": [
+              "internal_screening",
+              "resume_stated_address",
+              "most_recent_role_city",
+              "employer_hq_inferred"
+            ]
+          },
+          "conflict_with_resume": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "city",
+          "state",
+          "tier",
+          "confidence",
+          "signal_used",
+          "conflict_with_resume",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "preferred_locations_tentative": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": ["string", "null"]
+          },
+          "city": {
+            "type": ["string", "null"]
+          },
+          "state": {
+            "type": ["string", "null"]
+          },
+          "tier": {
+            "type": ["string", "null"],
+            "enum": ["T1", "T2", "T3", null]
+          },
+          "source": {
+            "type": "string",
+            "enum": ["internal_screening", "resume_stated"]
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "city",
+          "state",
+          "tier",
+          "source",
+          "confidence",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "native_locations_tentative": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": ["string", "null"]
+          },
+          "city": {
+            "type": ["string", "null"]
+          },
+          "state": {
+            "type": ["string", "null"]
+          },
+          "tier": {
+            "type": ["string", "null"],
+            "enum": ["T1", "T2", "T3", null]
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "signal_used": {
+            "type": "string",
+            "enum": [
+              "permanent_address",
+              "school_10th_city",
+              "school_12th_city",
+              "ug_college_city"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "city",
+          "state",
+          "tier",
+          "confidence",
+          "signal_used",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "work_location_history_inferred": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "employer": {
+            "type": ["string", "null"]
+          },
+          "dates": {
+            "type": ["string", "null"]
+          },
+          "source": {
+            "type": "string",
+            "enum": ["stated", "employer_hq_inferred"]
+          }
+        },
+        "required": ["city", "employer", "dates", "source"],
+        "additionalProperties": false
+      }
+    },
+    "work_experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "company_name": {
+            "type": ["string", "null"]
+          },
+          "company_type": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": ["string", "null"]
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "company_sector": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": ["string", "null"],
+                "enum": [
+                  "FinTech",
+                  "InsurTech",
+                  "WealthTech",
+                  "HealthTech",
+                  "MedTech",
+                  "EdTech",
+                  "AgriTech",
+                  "ClimateTech / CleanTech",
+                  "PropTech / RealEstateTech",
+                  "ConTech (Construction Tech)",
+                  "LegalTech",
+                  "HRTech / WorkTech",
+                  "LogTech / Mobility",
+                  "RegTech",
+                  "RetailTech",
+                  "AutoTech",
+                  "GameTech / Gaming",
+                  "MarTech",
+                  "SalesTech / RevOps",
+                  "FoodTech",
+                  "TravelTech",
+                  "SportsTech",
+                  "MediaTech / ContentTech",
+                  "DeepTech",
+                  "BioTech",
+                  "GovTech",
+                  "DefenceTech",
+                  "SpaceTech",
+                  "BeautyTech / D2C Beauty",
+                  "PetTech",
+                  "SeniorTech / EldercareTech",
+                  "Web3 / Blockchain",
+                  "AI / GenAI Native",
+                  "IT Services & Consulting",
+                  "Software Product Company",
+                  "BPO / ITES / KPO",
+                  "BFSI — Banking",
+                  "BFSI — NBFC / Lending",
+                  "BFSI — Insurance",
+                  "BFSI — Capital Markets / Broking",
+                  "FMCG (Fast-Moving Consumer Goods)",
+                  "FMCD (Consumer Durables & Electronics)",
+                  "Manufacturing — Discrete (Auto, Industrial, Engineering)",
+                  "Manufacturing — Process (Chemicals, Cement, Metals)",
+                  "Pharmaceuticals & Life Sciences",
+                  "Healthcare Providers (Hospitals & Diagnostics)",
+                  "Real Estate & Construction",
+                  "Infrastructure & EPC",
+                  "Energy — Oil & Gas",
+                  "Energy — Power & Utilities",
+                  "Renewable Energy",
+                  "Telecom",
+                  "Automotive (OEM)",
+                  "Automotive Ancillary / Auto Components",
+                  "Textiles & Apparel",
+                  "Media & Entertainment",
+                  "Hospitality & Travel",
+                  "Aviation",
+                  "Logistics & Supply Chain",
+                  "Shipping & Maritime",
+                  "Agriculture & Agri-Business",
+                  "Mining & Metals",
+                  "Chemicals & Petrochemicals",
+                  "Cement & Building Materials",
+                  "Defence & Aerospace Manufacturing",
+                  "Education Services",
+                  "Retail (Organised / Brick & Mortar)",
+                  "Consumer Internet",
+                  "Staffing & HR Services",
+                  "Legal Services",
+                  "Printing & Publishing",
+                  "Conglomerate (Multi-Sector)",
+                  "AI Training Data & Annotation Services",
+                  "Household & Domestic Staffing Services",
+                  "Security, Facility & Support Services",
+                  "Advertising, PR & Creative Services",
+                  "Food Service & QSR (Restaurants)",
+                  "Clinical Research (CRO / CDMO)",
+                  "Management & Strategy Consulting Services",
+                  "Audit, Tax & Accounting Services",
+                  "Market Research & Analytics Services",
+                  "Development Sector & Social Impact",
+                  "Electronics & Electrical Equipment Manufacturing",
+                  "Plastics & Packaging",
+                  "EV & Energy Storage",
+                  "Public Administration & Governance",
+                  "Railways",
+                  "Defence & Paramilitary Services",
+                  "Sports, Fitness & Wellness Services",
+                  "BFSI — Asset & Wealth Management",
+                  "Venture Capital & Private Equity",
+                  "Scientific & Academic Research",
+                  "Startup Ecosystem Services (Incubation & Acceleration)",
+                  null
+                ]
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "raw_title": {
+            "type": "string"
+          },
+          "canonical_title": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "role_summary": {
+            "type": ["string", "null"]
+          },
+          "primary_department": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "secondary_departments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sub_department": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "role_specialization": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "employment_type": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": ["string", "null"],
+                "enum": [
+                  "full-time",
+                  "part-time",
+                  "contract",
+                  "internship",
+                  "freelance",
+                  "temporary",
+                  "apprenticeship",
+                  "self-employed",
+                  null
+                ]
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "seniority": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "primary_industry": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "primary_sub_industry": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": ["string", "null"]
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": ["value", "confidence", "reason"],
+            "additionalProperties": false
+          },
+          "secondary_industries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "start_date": {
+            "type": ["string", "null"]
+          },
+          "end_date": {
+            "type": ["string", "null"]
+          },
+          "total_months": {
+            "type": ["integer", "null"]
+          },
+          "currently_employed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "company_name",
+          "company_type",
+          "company_sector",
+          "raw_title",
+          "canonical_title",
+          "role_summary",
+          "primary_department",
+          "secondary_departments",
+          "sub_department",
+          "role_specialization",
+          "skills",
+          "employment_type",
+          "seniority",
+          "primary_industry",
+          "primary_sub_industry",
+          "secondary_industries",
+          "start_date",
+          "end_date",
+          "total_months",
+          "currently_employed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "domain_experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "canonical_domain": {
+            "type": "string"
+          },
+          "total_months": {
+            "type": "integer"
+          }
+        },
+        "required": ["canonical_domain", "total_months"],
+        "additionalProperties": false
+      }
+    },
+    "overall_experience_months": {
+      "type": ["integer", "null"]
+    },
+    "overall_skills": {
+      "type": ["string", "null"]
+    },
+    "overall_primary_department": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": ["string", "null"]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": ["value", "confidence", "reason"],
+      "additionalProperties": false
+    },
+    "overall_secondary_departments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_industry_primary": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": ["string", "null"]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": ["value", "confidence", "reason"],
+      "additionalProperties": false
+    },
+    "overall_industry_secondary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_sub_industry_primary": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": ["string", "null"]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": ["value", "confidence", "reason"],
+      "additionalProperties": false
+    },
+    "overall_company_sector": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": ["string", "null"],
+          "enum": [
+            "FinTech",
+            "InsurTech",
+            "WealthTech",
+            "HealthTech",
+            "MedTech",
+            "EdTech",
+            "AgriTech",
+            "ClimateTech / CleanTech",
+            "PropTech / RealEstateTech",
+            "ConTech (Construction Tech)",
+            "LegalTech",
+            "HRTech / WorkTech",
+            "LogTech / Mobility",
+            "RegTech",
+            "RetailTech",
+            "AutoTech",
+            "GameTech / Gaming",
+            "MarTech",
+            "SalesTech / RevOps",
+            "FoodTech",
+            "TravelTech",
+            "SportsTech",
+            "MediaTech / ContentTech",
+            "DeepTech",
+            "BioTech",
+            "GovTech",
+            "DefenceTech",
+            "SpaceTech",
+            "BeautyTech / D2C Beauty",
+            "PetTech",
+            "SeniorTech / EldercareTech",
+            "Web3 / Blockchain",
+            "AI / GenAI Native",
+            "IT Services & Consulting",
+            "Software Product Company",
+            "BPO / ITES / KPO",
+            "BFSI — Banking",
+            "BFSI — NBFC / Lending",
+            "BFSI — Insurance",
+            "BFSI — Capital Markets / Broking",
+            "FMCG (Fast-Moving Consumer Goods)",
+            "FMCD (Consumer Durables & Electronics)",
+            "Manufacturing — Discrete (Auto, Industrial, Engineering)",
+            "Manufacturing — Process (Chemicals, Cement, Metals)",
+            "Pharmaceuticals & Life Sciences",
+            "Healthcare Providers (Hospitals & Diagnostics)",
+            "Real Estate & Construction",
+            "Infrastructure & EPC",
+            "Energy — Oil & Gas",
+            "Energy — Power & Utilities",
+            "Renewable Energy",
+            "Telecom",
+            "Automotive (OEM)",
+            "Automotive Ancillary / Auto Components",
+            "Textiles & Apparel",
+            "Media & Entertainment",
+            "Hospitality & Travel",
+            "Aviation",
+            "Logistics & Supply Chain",
+            "Shipping & Maritime",
+            "Agriculture & Agri-Business",
+            "Mining & Metals",
+            "Chemicals & Petrochemicals",
+            "Cement & Building Materials",
+            "Defence & Aerospace Manufacturing",
+            "Education Services",
+            "Retail (Organised / Brick & Mortar)",
+            "Consumer Internet",
+            "Staffing & HR Services",
+            "Legal Services",
+            "Printing & Publishing",
+            "Conglomerate (Multi-Sector)",
+            "AI Training Data & Annotation Services",
+            "Household & Domestic Staffing Services",
+            "Security, Facility & Support Services",
+            "Advertising, PR & Creative Services",
+            "Food Service & QSR (Restaurants)",
+            "Clinical Research (CRO / CDMO)",
+            "Management & Strategy Consulting Services",
+            "Audit, Tax & Accounting Services",
+            "Market Research & Analytics Services",
+            "Development Sector & Social Impact",
+            "Electronics & Electrical Equipment Manufacturing",
+            "Plastics & Packaging",
+            "EV & Energy Storage",
+            "Public Administration & Governance",
+            "Railways",
+            "Defence & Paramilitary Services",
+            "Sports, Fitness & Wellness Services",
+            "BFSI — Asset & Wealth Management",
+            "Venture Capital & Private Equity",
+            "Scientific & Academic Research",
+            "Startup Ecosystem Services (Incubation & Acceleration)",
+            null
+          ]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": ["value", "confidence", "reason"],
+      "additionalProperties": false
+    },
+    "overall_primary_sub_department": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": ["string", "null"]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": ["value", "confidence", "reason"],
+      "additionalProperties": false
+    },
+    "overall_secondary_sub_departments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_peak_seniority": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": ["string", "null"]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": ["value", "confidence", "reason"],
+      "additionalProperties": false
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "degree": {
+            "type": ["string", "null"]
+          },
+          "institute": {
+            "type": ["string", "null"]
+          },
+          "passing_year": {
+            "type": ["integer", "null"]
+          },
+          "specialisation": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": ["degree", "institute", "passing_year", "specialisation"],
+        "additionalProperties": false
+      }
+    },
+    "headline": {
+      "type": ["string", "null"]
+    },
+    "profile_summary": {
+      "type": ["string", "null"]
+    },
+    "hobbies_extracurriculars": {
+      "type": ["string", "null"]
+    },
+    "current_ctc": {
+      "type": ["string", "null"]
+    },
+    "current_ctc_lpa": {
+      "type": ["number", "null"]
+    },
+    "expected_ctc": {
+      "type": ["string", "null"]
+    },
+    "expected_ctc_lpa": {
+      "type": ["number", "null"]
+    },
+    "notice_period": {
+      "type": ["string", "null"]
+    },
+    "notice_period_days": {
+      "type": ["integer", "null"]
+    },
+    "gender": {
+      "type": ["string", "null"],
+      "enum": ["Male", "Female", "Other", null]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "answered_at": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": ["note", "question", "answer", "answered_at"],
+        "additionalProperties": false
+      }
+    },
+    "highest_qualification": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": ["string", "null"]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": ["value", "confidence", "reason"],
+      "additionalProperties": false
+    },
+    "highest_qualification_ug_og_diploma_etc": {
+      "type": ["string", "null"]
+    },
+    "institution_degree_level_major": {
+      "type": ["string", "null"]
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": ["string", "null"]
+          },
+          "phone": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": ["person", "phone"],
+        "additionalProperties": false
+      }
+    },
+    "dob": {
+      "type": ["string", "null"]
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "courses_non_certificate": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "looking_for_job_score": {
+      "type": ["number", "null"]
+    },
+    "looking_for_job_score_reason": {
+      "type": "string"
+    },
+    "proof_of_work": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": ["string", "null"]
+          },
+          "category": {
+            "type": ["string", "null"],
+            "enum": [
+              "github",
+              "portfolio",
+              "linkedin",
+              "kaggle",
+              "behance",
+              "dribbble",
+              "publication",
+              "certificate",
+              "other",
+              null
+            ]
+          },
+          "quality_score": {
+            "type": ["number", "null"]
+          },
+          "quality_score_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "link",
+          "category",
+          "quality_score",
+          "quality_score_reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": ["string", "null"]
+          },
+          "description": {
+            "type": ["string", "null"]
+          },
+          "link": {
+            "type": ["string", "null"]
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["name", "description", "link", "skills"],
+        "additionalProperties": false
+      }
+    },
+    "indexing_confidence": {
+      "type": "number"
+    },
+    "indexing_confidence_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_name",
+    "candidate_email",
+    "candidate_phone",
+    "current_locations_tentative",
+    "preferred_locations_tentative",
+    "native_locations_tentative",
+    "work_location_history_inferred",
+    "work_experience",
+    "domain_experience",
+    "overall_experience_months",
+    "overall_skills",
+    "overall_primary_department",
+    "overall_secondary_departments",
+    "overall_industry_primary",
+    "overall_industry_secondary",
+    "overall_sub_industry_primary",
+    "overall_company_sector",
+    "overall_primary_sub_department",
+    "overall_secondary_sub_departments",
+    "overall_peak_seniority",
+    "education",
+    "headline",
+    "profile_summary",
+    "hobbies_extracurriculars",
+    "current_ctc",
+    "current_ctc_lpa",
+    "expected_ctc",
+    "expected_ctc_lpa",
+    "notice_period",
+    "notice_period_days",
+    "gender",
+    "notes",
+    "highest_qualification",
+    "highest_qualification_ug_og_diploma_etc",
+    "institution_degree_level_major",
+    "languages",
+    "references",
+    "dob",
+    "certifications",
+    "courses_non_certificate",
+    "looking_for_job_score",
+    "looking_for_job_score_reason",
+    "proof_of_work",
+    "projects",
+    "indexing_confidence",
+    "indexing_confidence_reason"
+  ],
+  "additionalProperties": false
+}

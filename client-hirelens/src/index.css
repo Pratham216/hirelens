@@ -1,0 +1,797 @@
+@import "tailwindcss";
+@import "@hirelens/design-tokens/base.css";
+@import "@hirelens/design-tokens/base-layer.css";
+@import "@hirelens/design-tokens/brand-hirelens.css";
+@import "@hirelens/design-tokens/brand-by-data-attr.css";
+
+@source "../../packages/ui/src/**/*.{ts,tsx}";
+
+/* HireLens "Midnight and signal": neutral UI, deep navy for actions,
+   one electric blue (signal) reserved for focus, selection and evidence. */
+@theme {
+  --color-brand-50: #f3f5f9;
+  --color-brand-100: #e7eaf1;
+  --color-brand-200: #d2d7e2;
+  --color-brand-300: #a9b2c4;
+  --color-brand-400: #6f7b93;
+  --color-brand-500: #26324d;
+  --color-brand-600: #16203a;
+  --color-brand-700: #0f1729;
+  --color-brand-800: #0b1222;
+  --color-brand-900: #070c17;
+  --color-navy: #0f1729;
+
+  --color-signal-50: #eef1ff;
+  --color-signal-100: #e0e6ff;
+  --color-signal-200: #c3cdff;
+  --color-signal-300: #9aabff;
+  --color-signal-400: #6a80ff;
+  --color-signal-500: #3d5afe;
+  --color-signal-600: #2f49e0;
+  --color-signal-700: #2639b8;
+
+  --color-focus: var(--color-signal-500);
+  --color-surface-muted: #f7f8fa;
+  --color-fg: #0f1729;
+  --color-fg-muted: #5b6474;
+  --color-border: #e6e8ec;
+  --color-border-strong: #d3d7de;
+}
+
+@theme {
+  --color-purple-50: #faf5ff;
+  --color-purple-100: #f3e8ff;
+  --color-purple-200: #e9d5ff;
+  --color-purple-300: #d8b4fe;
+  --color-purple-600: #9333ea;
+  --color-purple-700: #7e22ce;
+  --color-pink-500: #ec4899;
+  --color-cropper: #333333;
+  --color-peach-100: #ffe7d6;
+  --color-peach-300: #fdba74;
+  --color-peach-600: #a74313;
+
+  --animate-sidebar-pill-in: sidebar-pill-in 200ms ease-out;
+  --animate-drawer-in: drawer-in 250ms ease-out;
+  --animate-drawer-out: drawer-out 200ms ease-in;
+
+  --font-sans:
+    "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari",
+    "Devanagari MT", "Nirmala UI", "Mangal", "Roboto", "Helvetica Neue",
+    Arial, sans-serif;
+
+  --shadow-clipboard:
+    0 4px 6px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes sidebar-pill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@utility content-empty {
+  content: "";
+}
+
+@utility grid-cols-1fr-auto {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@utility max-h-82vh {
+  max-height: 82dvh;
+}
+
+@utility w-48vw {
+  width: 48vw;
+}
+
+@utility max-w-90vw {
+  max-width: 90vw;
+}
+
+@utility w-28pc {
+  width: 28%;
+}
+
+@utility w-18pc {
+  width: 18%;
+}
+
+@utility w-39pc {
+  width: 39%;
+}
+
+@utility w-15pc {
+  width: 15%;
+}
+
+@utility max-w-70pc {
+  max-width: 70%;
+}
+
+@utility max-h-85vh {
+  max-height: 85dvh;
+}
+
+@utility max-h-dialog {
+  max-height: 85vh;
+}
+
+@utility max-h-dialog-lg {
+  max-height: 92vh;
+}
+
+@utility max-h-dialog-sm {
+  max-height: 67vh;
+}
+
+@utility max-w-notification {
+  max-width: 90vw;
+}
+
+@utility max-h-90vh {
+  max-height: 90dvh;
+}
+
+@utility max-h-70vh {
+  max-height: 70dvh;
+}
+
+@utility max-h-60vh {
+  max-height: 60dvh;
+}
+
+@utility max-h-80vh {
+  max-height: 80dvh;
+}
+
+@utility max-h-72vh {
+  max-height: 72dvh;
+}
+
+@utility max-h-92vh {
+  max-height: 92dvh;
+}
+
+@utility min-h-50vh {
+  min-height: 50dvh;
+}
+
+@utility min-h-60vh {
+  min-height: 60dvh;
+}
+
+@utility min-h-40vh {
+  min-height: 40dvh;
+}
+
+@utility h-60vh {
+  height: 60dvh;
+}
+
+@utility h-36vh {
+  height: 36dvh;
+}
+
+@utility h-75vh {
+  height: 75dvh;
+}
+
+@utility h-30vh {
+  height: 30dvh;
+}
+
+@utility min-h-30vh {
+  min-height: 30dvh;
+}
+
+@utility max-h-drawer {
+  max-height: calc(100dvh - 4rem);
+}
+
+@utility auth-banner-art {
+  background-color: #ffffff;
+  color: var(--color-navy);
+}
+
+@utility landing-glow-pink {
+  background: radial-gradient(
+    circle,
+    rgba(255, 163, 226, 0.5) 0%,
+    transparent 60%
+  );
+}
+
+@utility landing-glow-blue {
+  background: radial-gradient(
+    circle,
+    rgba(139, 202, 223, 0.5) 0%,
+    transparent 70%
+  );
+}
+
+@utility hero-cta-bg {
+  background: linear-gradient(
+    115.11deg,
+    #155dfc -14.4%,
+    #5087ff 43.13%,
+    #0d3796 100.67%
+  );
+}
+
+@utility hero-cta-text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+@utility min-h-dashboard {
+  min-height: calc(100dvh - 5rem);
+}
+
+@utility h-dashboard {
+  height: calc(100dvh - 5rem);
+}
+
+@utility h-dashboard-nav {
+  height: calc(100dvh - 3.5rem);
+}
+
+@utility h-search-layout {
+  height: calc(100dvh - 2.75rem);
+}
+
+@utility max-h-90vh-140 {
+  max-height: calc(90dvh - 8.75rem);
+}
+
+@utility max-h-select {
+  max-height: min(20rem, var(--radix-select-content-available-height));
+}
+
+@utility max-h-menu {
+  max-height: min(20rem, var(--radix-dropdown-menu-content-available-height));
+}
+
+@utility max-h-520-70vh {
+  max-height: min(32.5rem, 70dvh);
+}
+
+@utility top-nav {
+  top: var(--height-nav);
+}
+
+@utility h-content-nav {
+  height: calc(100dvh - var(--height-nav));
+}
+
+@utility min-w-trigger {
+  min-width: var(--radix-dropdown-menu-trigger-width);
+}
+
+@utility grid-cols-1fr-auto-12 {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) auto;
+}
+
+@utility grid-cols-1fr-auto-single {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@utility radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    rgba(59, 130, 246, 0.25) 0deg,
+    transparent 95deg
+  );
+}
+
+@utility radar-sweep-live {
+  background: conic-gradient(
+    from 0deg,
+    rgba(59, 130, 246, 0.4) 0deg,
+    transparent 95deg
+  );
+}
+
+@utility anim-delay-0 {
+  animation-delay: 0ms;
+}
+
+@utility anim-delay-150 {
+  animation-delay: 150ms;
+}
+
+@utility anim-delay-300 {
+  animation-delay: 300ms;
+}
+
+@utility anim-delay-100 {
+  animation-delay: 100ms;
+}
+
+@utility anim-delay-200 {
+  animation-delay: 200ms;
+}
+
+@utility blur-jd-preview {
+  filter: blur(2px);
+  -webkit-filter: blur(4px);
+}
+
+@utility tiptap-simple {
+  & .ProseMirror {
+    min-height: 200px;
+  }
+  & .ProseMirror h2 {
+    font-weight: 500;
+    font-size: 1.125rem;
+    margin: 0.75rem 0 0.5rem 0;
+    color: #111827;
+  }
+  & .ProseMirror h3 {
+    font-weight: 500;
+    font-size: 1rem;
+    margin: 0.5rem 0 0.25rem 0;
+    color: #374151;
+  }
+  & .ProseMirror h2 strong,
+  & .ProseMirror h2 b,
+  & .ProseMirror h3 strong,
+  & .ProseMirror h3 b {
+    font-weight: inherit;
+  }
+}
+
+@utility tiptap-compact-jd {
+  & .ProseMirror p {
+    margin: 0.2em 0;
+  }
+  & .ProseMirror ul,
+  & .ProseMirror ol {
+    margin: 0.2em 0;
+    padding-left: 1em;
+  }
+  & .ProseMirror li {
+    margin: 0.1em 0;
+  }
+  & .ProseMirror h1,
+  & .ProseMirror h2,
+  & .ProseMirror h3,
+  & .ProseMirror h4,
+  & .ProseMirror h5,
+  & .ProseMirror h6 {
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0.8em 0 0.15em 0;
+  }
+  & .ProseMirror h1 strong,
+  & .ProseMirror h1 b,
+  & .ProseMirror h2 strong,
+  & .ProseMirror h2 b,
+  & .ProseMirror h3 strong,
+  & .ProseMirror h3 b,
+  & .ProseMirror h4 strong,
+  & .ProseMirror h4 b,
+  & .ProseMirror h5 strong,
+  & .ProseMirror h5 b,
+  & .ProseMirror h6 strong,
+  & .ProseMirror h6 b {
+    font-weight: inherit;
+  }
+  & .ProseMirror h1 {
+    font-size: 1.5em;
+    margin: 1em 0 0.15em 0;
+  }
+  & .ProseMirror h2 {
+    font-size: 1.25em;
+    margin: 0.9em 0 0.15em 0;
+  }
+  & .ProseMirror h3 {
+    font-size: 1.1em;
+    margin: 0.8em 0 0.15em 0;
+  }
+}
+
+@utility tiptap-compact-spacing {
+  & .ProseMirror p {
+    margin: 0.4em 0;
+  }
+  & .ProseMirror h1,
+  & .ProseMirror h2,
+  & .ProseMirror h3,
+  & .ProseMirror h4,
+  & .ProseMirror h5,
+  & .ProseMirror h6 {
+    font-weight: 500;
+    line-height: 1;
+  }
+  & .ProseMirror h1 strong,
+  & .ProseMirror h1 b,
+  & .ProseMirror h2 strong,
+  & .ProseMirror h2 b,
+  & .ProseMirror h3 strong,
+  & .ProseMirror h3 b,
+  & .ProseMirror h4 strong,
+  & .ProseMirror h4 b,
+  & .ProseMirror h5 strong,
+  & .ProseMirror h5 b,
+  & .ProseMirror h6 strong,
+  & .ProseMirror h6 b {
+    font-weight: inherit;
+  }
+  & .ProseMirror h1 {
+    font-size: 1.25em;
+    margin: 0.8em 0 0.05em 0;
+  }
+  & .ProseMirror h2 {
+    font-size: 1.125em;
+    margin: 0.8em 0 0.15em 0;
+  }
+  & .ProseMirror h3 {
+    font-size: 1em;
+    margin: 0.8em 0 0.2em 0;
+  }
+  & .ProseMirror p + h3,
+  & .ProseMirror h3 + h3 {
+    margin-top: 0.8em;
+  }
+}
+
+.recharts-wrapper,
+.recharts-wrapper * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+@utility transition-width {
+  transition-property: width;
+}
+
+@utility transition-expand {
+  transition-property: max-width, margin-left, opacity;
+}
+
+@utility transition-right {
+  transition-property: right;
+}
+
+@utility grid-cols-main-auto {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@utility grid-cols-label-value {
+  grid-template-columns: 7rem 1fr;
+}
+
+@utility transition-height {
+  transition-property: height;
+}
+
+@utility transition-margin {
+  transition-property: margin;
+}
+
+@utility transition-reveal {
+  transition-property: max-width, opacity;
+}
+
+@layer base {
+  html {
+    font-synthesis-weight: none;
+    font-synthesis-style: none;
+  }
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.auth-layout-bg {
+  background-color: #ffffff;
+}
+
+.table-sticky-fade {
+  box-shadow: -8px 0 12px -4px rgba(255, 255, 255, 0.95);
+}
+
+.radar-sweep-beam {
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--color-brand-500) 40%, transparent) 0deg,
+    transparent 95deg
+  );
+}
+
+.radar-blip {
+  left: var(--blip-left);
+  top: var(--blip-top);
+  transform: var(--blip-transform);
+  box-shadow: 0 0 6px rgba(74, 222, 128, 1);
+}
+
+
+.landing-welcome-text {
+  background-image: linear-gradient(to right, #d8b4fe, #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Interactive feedback for every clickable control in the product.
+   Lives in the base layer so a component's own utilities still win. */
+@layer base {
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  [role="option"],
+  a[href],
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="file"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"],
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  :is(button, [role="button"], input[type="submit"], input[type="button"]):not(
+      :disabled,
+      [aria-disabled="true"],
+      [data-no-grow]
+    ):hover {
+    scale: 1.03;
+  }
+
+  :is(button, [role="button"], input[type="submit"], input[type="button"]):not(
+      :disabled,
+      [aria-disabled="true"],
+      [data-no-grow]
+    ):active {
+    scale: 0.97;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(button, [role="button"], input[type="submit"], input[type="button"]):hover,
+    :is(button, [role="button"], input[type="submit"], input[type="button"]):active {
+      scale: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Smooth enter/exit for every Radix overlay (menus, popovers, selects,
+   tooltips, dialogs). Radix waits for these animations to finish before
+   unmounting, so closing is as smooth as opening. Only opacity and
+   scale are animated, so components that centre themselves with the
+   `translate` property are never pushed out of place.
+   ------------------------------------------------------------------ */
+@keyframes hl-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes hl-pop-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+@keyframes hl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hl-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+[data-radix-popper-content-wrapper] > [data-state="open"],
+[data-radix-popper-content-wrapper] > [data-state="delayed-open"],
+[data-radix-popper-content-wrapper] > [data-state="instant-open"] {
+  transform-origin: var(--radix-popper-transform-origin);
+  animation: hl-pop-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-radix-popper-content-wrapper] > [data-state="closed"] {
+  transform-origin: var(--radix-popper-transform-origin);
+  animation: hl-pop-out 110ms ease-in forwards;
+}
+
+:is([role="dialog"], [role="alertdialog"])[data-state="open"]:not(
+    [class*="animate-"]
+  ) {
+  animation: hl-pop-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is([role="dialog"], [role="alertdialog"])[data-state="closed"]:not(
+    [class*="animate-"]
+  ) {
+  animation: hl-pop-out 150ms ease-in forwards;
+}
+
+/* Dialog backdrops: Radix renders them as fixed, full-screen siblings
+   with data-state, right before the dialog content. */
+body > [data-state="open"][class*="fixed"][class*="inset-0"]:not([role]),
+[data-radix-portal] > [data-state="open"][class*="inset-0"]:not([role]) {
+  animation: hl-fade-in 200ms ease-out;
+}
+
+body > [data-state="closed"][class*="fixed"][class*="inset-0"]:not([role]),
+[data-radix-portal] > [data-state="closed"][class*="inset-0"]:not([role]) {
+  animation: hl-fade-out 150ms ease-in forwards;
+}
+
+/* Accordions / collapsibles open and close with height, not a jump. */
+[data-radix-collapsible-content][data-state="open"] {
+  animation: hl-fade-in 200ms ease-out;
+}
+
+/* Softer default for colour changes on links and form fields. */
+a,
+input,
+textarea,
+select {
+  transition-property: color, background-color, border-color, box-shadow,
+    opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Table rows fade up as they appear (first load, paging, filtering). */
+@keyframes hl-row-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+tbody > tr {
+  animation: hl-row-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+tbody > tr:nth-child(2) { animation-delay: 25ms; }
+tbody > tr:nth-child(3) { animation-delay: 50ms; }
+tbody > tr:nth-child(4) { animation-delay: 75ms; }
+tbody > tr:nth-child(5) { animation-delay: 100ms; }
+tbody > tr:nth-child(6) { animation-delay: 125ms; }
+tbody > tr:nth-child(7) { animation-delay: 150ms; }
+tbody > tr:nth-child(8) { animation-delay: 175ms; }
+tbody > tr:nth-child(n + 9) { animation-delay: 200ms; }
+
+/* Unlayered on purpose: component utilities such as `transition-colors`
+   would otherwise drop `scale` from the list and make the hover grow snap. */
+:where(button, [role="button"], input[type="submit"], input[type="button"]) {
+  transition-property: scale, translate, color, background-color,
+    border-color, outline-color, box-shadow, opacity, fill, stroke;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Toasts: slide in from the right, fade out, with a shrinking timer bar. */
+@keyframes hl-toast-in {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes hl-toast-out {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+@keyframes hl-toast-bar {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 0 1;
+  }
+}
+.hl-toast-in {
+  animation: hl-toast-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hl-toast-out {
+  animation: hl-toast-out 180ms ease-in forwards;
+}
+.hl-toast-bar {
+  animation-name: hl-toast-bar;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+/* The toaster pauses every toast's timer while the pointer is over it,
+   so the bar pauses with it. */
+[data-rht-toaster]:hover .hl-toast-bar,
+.hl-toast-out .hl-toast-bar {
+  animation-play-state: paused;
+}

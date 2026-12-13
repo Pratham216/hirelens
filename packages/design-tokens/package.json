@@ -1,0 +1,12 @@
+{
+  "name": "@hirelens/design-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base.css": "./base.css",
+    "./brand-hirelens.css": "./brand-hirelens.css",
+    "./brand-by-data-attr.css": "./brand-by-data-attr.css",
+    "./base-layer.css": "./base-layer.css"
+  }
+}

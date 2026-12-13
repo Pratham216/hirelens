@@ -1,0 +1,10 @@
+<svg
+  height="24"
+  viewBox="0 0 24 24"
+  width="24"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>minus icon</title>
+  <circle cx="12" cy="12" fill="#1577f1" r="12" />
+  <rect fill="white" height="2" rx="1" width="12" x="6" y="11" />
+</svg>

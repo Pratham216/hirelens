@@ -1,0 +1,34 @@
+{
+  "name": "@hirelens/realtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./chat-socket-client": "./src/chat-socket-client.ts",
+    "./create-socket-namespace": "./src/create-socket-namespace.ts",
+    "./polling-fallback": "./src/polling-fallback.ts",
+    "./socket-client": "./src/socket-client.ts",
+    "./task-poll-helpers": "./src/task-poll-helpers.ts",
+    "./use-socket-status": "./src/use-socket-status.ts",
+    "./use-task-poll": "./src/use-task-poll.ts",
+    "./wait-for-processing-task": "./src/wait-for-processing-task.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "js-cookie": "^3.0.8",
+    "socket.io-client": "^4.8.3"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.102.8",
+    "@types/js-cookie": "^3.0.6",
+    "@types/react": "^19.3.0",
+    "react": "^19.3.0",
+    "typescript": "~5.9.3"
+  }
+}

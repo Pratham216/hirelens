@@ -1,0 +1,22 @@
+{
+  "name": "@hirelens/geo-data",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./indian-cities-loader": "./src/indian-cities-loader.util.ts",
+    "./indian-cities-search": "./src/indian-cities-search.util.ts",
+    "./use-indian-cities-list": "./src/use-indian-cities-list.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "react": "^19.3.0",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,1 @@
+export const LIVE_REFETCH_STALE_TIME_MS = 5000;
