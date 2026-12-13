@@ -1,19 +1,24 @@
+import { execFile } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
 import { logger } from "../../logger";
-
-interface PdfParserLike {
-  getInfo(args: { parsePageInfo: boolean }): Promise<{
-    pages?: { links?: { url?: string; text?: string }[] }[];
-  }>;
-  getText(): Promise<{ text?: unknown }>;
-  destroy(): Promise<unknown>;
-}
 
 const MAX_PDF_BYTES = 15 * 1024 * 1024;
 
 const MAX_PDF_PAGES = 50;
 
 const PDF_EXTRACT_TIMEOUT_MS = 30_000;
+
+/**
+ * pdf.js is read in a separate plain-Node process (scripts/pdf-extract-worker.cjs).
+ * The server runs under the tsx loader, which makes loading pdf.js cost ~450 MB
+ * and crashed the 512 MB Render instance on every JD or resume upload.
+ */
+const PDF_WORKER_PATH = path.join(
+  process.cwd(),
+  "scripts",
+  "pdf-extract-worker.cjs"
+);
 
 export interface PdfExtractOptions {
   timeoutMs?: number;
@@ -23,53 +28,20 @@ function isPdfByteSizeAllowed(sizeBytes: number): boolean {
   return sizeBytes <= MAX_PDF_BYTES;
 }
 
-function isPdfPageCountAllowed(pageCount: number): boolean {
-  return pageCount <= MAX_PDF_PAGES;
-}
-
-function withExtractTimeout<T>(
-  task: Promise<T>,
-  timeoutMs: number
-): Promise<T> {
-  let timer: NodeJS.Timeout | undefined;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => {
-      reject(new Error("Internal error"));
-    }, timeoutMs);
-    timer.unref?.();
-  });
-  const raced = Promise.race([task, timeout]);
-  clearTimeout(timer);
-  return raced;
-}
-
 interface PdfPageLink {
-  url?: string;
+  url: string;
+  label?: string;
+}
+
+interface PdfWorkerResult {
+  ok: boolean;
   text?: string;
+  links?: PdfPageLink[];
+  pages?: number;
+  error?: string;
 }
 
-function collectUniqueLinks(
-  pages: { links?: PdfPageLink[] }[] | undefined
-): { url: string; label?: string }[] {
-  const seen = new Set<string>();
-  const uniqueLinks: { url: string; label?: string }[] = [];
-  for (const page of pages ?? []) {
-    for (const link of page.links ?? []) {
-      if (!link.url || seen.has(link.url)) {
-        continue;
-      }
-      seen.add(link.url);
-      const label = link.text?.trim();
-      uniqueLinks.push({ url: link.url, label: label || undefined });
-    }
-  }
-  return uniqueLinks;
-}
-
-function appendLinksSection(
-  text: string,
-  uniqueLinks: { url: string; label?: string }[]
-): string {
+function appendLinksSection(text: string, uniqueLinks: PdfPageLink[]): string {
   if (uniqueLinks.length === 0) {
     return text;
   }
@@ -83,16 +55,33 @@ function appendLinksSection(
   );
 }
 
-async function runPdfExtraction(parser: PdfParserLike): Promise<string> {
-  const info = await parser.getInfo({ parsePageInfo: true });
-  const pages = info.pages as { links?: PdfPageLink[] }[] | undefined;
-  if (!isPdfPageCountAllowed(pages?.length ?? 0)) {
-    return "";
-  }
-
-  const textResult = await parser.getText();
-  const text = String(textResult.text || "").replace(/\0/g, "");
-  return appendLinksSection(text, collectUniqueLinks(pages));
+function runPdfWorker(
+  pdfPath: string,
+  timeoutMs: number
+): Promise<PdfWorkerResult> {
+  const env = { ...process.env };
+  // The child must not inherit the tsx loader (that is the whole point).
+  delete env.NODE_OPTIONS;
+  return new Promise((resolve, reject) => {
+    execFile(
+      process.execPath,
+      [PDF_WORKER_PATH, pdfPath, String(MAX_PDF_PAGES)],
+      { timeout: timeoutMs, maxBuffer: 32 * 1024 * 1024, env },
+      (error, stdout) => {
+        let parsed: PdfWorkerResult | null = null;
+        try {
+          parsed = JSON.parse(stdout) as PdfWorkerResult;
+        } catch {
+          parsed = null;
+        }
+        if (parsed) {
+          resolve(parsed);
+          return;
+        }
+        reject(error ?? new Error("PDF worker returned no result"));
+      }
+    );
+  });
 }
 
 export const extractTextFromPDF = async (
@@ -103,27 +92,13 @@ export const extractTextFromPDF = async (
   if (!isPdfByteSizeAllowed(size)) {
     return "";
   }
-  const buffer = fs.readFileSync(pdfPath);
-  const { PDFParse } = await import("pdf-parse");
-  const parser = new PDFParse({ data: buffer });
-
-  const timeoutMs = options.timeoutMs ?? PDF_EXTRACT_TIMEOUT_MS;
-  const settled = await withExtractTimeout(
-    runPdfExtraction(parser),
-    timeoutMs
-  ).then(
-    (text) => ({ ok: true as const, text }),
-    (error: unknown) => ({ ok: false as const, error })
+  const result = await runPdfWorker(
+    pdfPath,
+    options.timeoutMs ?? PDF_EXTRACT_TIMEOUT_MS
   );
-  await Promise.resolve()
-    .then(() => parser.destroy())
-    .catch((error: unknown) => {
-      logger.warn(
-        `[extractTextFromPDF] parser destroy failed: ${String(error)}`
-      );
-    });
-  if (!settled.ok) {
-    return Promise.reject(settled.error);
+  if (!result.ok) {
+    logger.warn(`[extractTextFromPDF] could not read PDF: ${result.error}`);
+    return Promise.reject(new Error("Internal error"));
   }
-  return settled.text;
+  return appendLinksSection(result.text ?? "", result.links ?? []);
 };
