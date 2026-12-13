@@ -1,0 +1,69 @@
+# Render Blueprint for the HireLens API.
+# Secrets (sync: false) are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: hirelens-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: .
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter server build
+    startCommand: cd server && pnpm start
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: APP_ENV
+        value: prod
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY_HOPS
+        value: "2"
+      - key: BULLMQ_WORKERS
+        value: "1"
+      - key: BULLMQ_PREFIX
+        value: hirelens
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: hirelens-redis
+          property: connectionString
+      - key: ACCESS_TOKEN_SECRET
+        generateValue: true
+      - key: REFRESH_TOKEN_SECRET
+        generateValue: true
+      - key: SYSTEM_ADMIN_ACCESS_TOKEN_SECRET
+        generateValue: true
+      - key: BREVO_SENDER_NAME
+        value: HireLens
+      - key: AWS_REGION
+        value: auto
+      - key: GOOGLE_CLIENT_ID
+        value: 478160782293-hn4sb2cdpaasld8rf8fc11k60ti376hk.apps.googleusercontent.com
+      # Filled in by you in the dashboard:
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_BUCKET_NAME
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+
+  - type: keyvalue
+    name: hirelens-redis
+    plan: free
+    region: singapore
+    maxmemoryPolicy: noeviction
+    ipAllowList: []

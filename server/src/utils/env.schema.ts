@@ -115,6 +115,7 @@ const envSchema = z
     BULLMQ_PREFIX: optionalNonEmptyString,
     BREVO_API_KEY: emptyToUndefined,
     GOOGLE_CLIENT_ID: optionalNonEmptyString,
+    TRUST_PROXY_HOPS: optionalNonEmptyString,
     BREVO_SENDER_EMAIL: optionalNonEmptyString,
     BREVO_SENDER_NAME: optionalNonEmptyString,
     ALLOW_REAL_EMAIL_IN_LOCAL: optionalFlag,

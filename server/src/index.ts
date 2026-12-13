@@ -38,7 +38,15 @@ const app = express();
 
 app.disable("x-powered-by");
 
-app.set("trust proxy", TRUSTED_PROXY_RANGES);
+// On Render behind the Cloudflare Pages proxy, set TRUST_PROXY_HOPS=2
+// (Cloudflare → Render's load balancer) so req.ip is the visitor's IP.
+const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS);
+app.set(
+  "trust proxy",
+  Number.isInteger(trustProxyHops) && trustProxyHops > 0
+    ? trustProxyHops
+    : TRUSTED_PROXY_RANGES
+);
 app.use(requestIdMiddleware);
 app.use(securityHeaders);
 
