@@ -3,6 +3,7 @@ import { closeQueuesAndWorkers } from "./queues/utils/define-queue.util";
 import { closeSocketRedis, initializeSocket } from "./socket";
 import { closeRedisClient } from "./utils/connect-redis";
 import { closeRedisEmitter } from "./utils/emit-to-room.util";
+import { startKeepAwake } from "./utils/keep-awake.util";
 import { logger } from "./utils/logger";
 
 const port = process.env.PORT || 8000;
@@ -10,6 +11,7 @@ const port = process.env.PORT || 8000;
 const server = app.listen(port);
 
 initializeSocket(server);
+startKeepAwake();
 
 server.on("error", (error: NodeJS.ErrnoException) => {
   logger.error("Server error:", error);
