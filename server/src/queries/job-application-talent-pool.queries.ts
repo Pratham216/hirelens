@@ -12,7 +12,6 @@ import { findFavoriteEmailsForRecruiterFamily } from "./helpers/recruiter-family
 const SEARCH_WHITESPACE = /\s+/;
 const EMAIL_IDENTITY_PREFIX = "email:";
 const PHONE_IDENTITY_PREFIX = "phone:";
-const LIKELY_NAME_TERM = /^[a-zA-Z][a-zA-Z.'-]*$/;
 
 export interface PaginatedResult {
   _id: string;
@@ -34,16 +33,14 @@ function buildTalentPoolSearchOr(search: string): Record<string, unknown>[] {
     .map((token) => token.trim())
     .filter((token) => token.length > 0);
 
-  const nameLike =
-    tokens.length > 0 && tokens.every((token) => LIKELY_NAME_TERM.test(token));
-  const clauses: Record<string, unknown>[] = nameLike
-    ? buildNameEmailSearchOr(trimmed, ["emailLower"])
-    : buildNameEmailSearchOr(trimmed, [
-        "emailLower",
-        "currentDesignation",
-        "currentEmployer",
-        "cvGrading.profile_details.technical_skill",
-      ]);
+  // A single word like "React" looks like a name too, so skills, role and
+  // employer are always searched alongside name and email.
+  const clauses: Record<string, unknown>[] = buildNameEmailSearchOr(trimmed, [
+    "emailLower",
+    "currentDesignation",
+    "currentEmployer",
+    "cvGrading.profile_details.technical_skill",
+  ]);
 
   if (tokens.length > 1) {
     clauses.push({
@@ -54,13 +51,7 @@ function buildTalentPoolSearchOr(search: string): Record<string, unknown>[] {
             { firstName: tokenRegex },
             { lastName: tokenRegex },
             { emailLower: tokenRegex },
-            ...(nameLike
-              ? []
-              : [
-                  {
-                    "cvGrading.profile_details.technical_skill": tokenRegex,
-                  },
-                ]),
+            { "cvGrading.profile_details.technical_skill": tokenRegex },
           ],
         };
       }),
