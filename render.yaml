@@ -7,7 +7,8 @@ services:
     plan: free
     region: singapore
     rootDir: .
-    buildCommand: npx -y pnpm@12.11.2 install --frozen-lockfile && npx -y pnpm@12.11.2 --filter server build
+    # NODE_ENV=development only for install, so TypeScript and other build tools are installed.
+    buildCommand: NODE_ENV=development npx -y pnpm@12.11.2 install --frozen-lockfile && npx -y pnpm@12.11.2 --filter server build && test -f server/dist/bin.js
     startCommand: cd server && node --import tsx dist/bin.js
     healthCheckPath: /api/v1/health
     autoDeploy: true
