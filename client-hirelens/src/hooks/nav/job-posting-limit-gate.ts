@@ -3,10 +3,12 @@ import { create } from "zustand";
 import { useUserData } from "@/hooks/query/use-user";
 import { authService } from "@/services/auth-service";
 
-export const FREE_JOB_POSTING_LIMIT = 3;
-
+/**
+ * HireLens has no paid plans: HR can post as many jobs as they need.
+ * (The parent product limited free accounts to 3 jobs; that gate is off.)
+ */
 export function isJobPostingLimitReached(
-  user:
+  _user:
     | {
         isSubscribed?: boolean;
         jdsUploaded?: number;
@@ -14,12 +16,7 @@ export function isJobPostingLimitReached(
     | null
     | undefined
 ): boolean {
-  return Boolean(
-    user &&
-      !user.isSubscribed &&
-      typeof user.jdsUploaded === "number" &&
-      user.jdsUploaded >= FREE_JOB_POSTING_LIMIT
-  );
+  return false;
 }
 
 interface JobPostingLimitUiStore {
