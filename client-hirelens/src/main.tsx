@@ -10,8 +10,8 @@ import "@/utils/storage/keys";
 
 setupConsole();
 
-configureRealtimeSocket({ apiUrl: ENV.API_URL });
-configureChatSocket({ apiUrl: ENV.API_URL });
+configureRealtimeSocket({ apiUrl: ENV.SOCKET_URL });
+configureChatSocket({ apiUrl: ENV.SOCKET_URL });
 
 window.setTimeout(() => initAnalytics(), 3000);
 

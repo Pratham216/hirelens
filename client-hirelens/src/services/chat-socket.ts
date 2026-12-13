@@ -6,7 +6,7 @@ import {
 } from "@hirelens/realtime/chat-socket-client";
 import type { QueryClient } from "@tanstack/react-query";
 import { queryKeys } from "@/api/query-keys";
-import { url } from "@/api/url";
+import { ENV } from "@/config/env";
 import { STORAGE_KEYS } from "@/constants/storage-keys";
 // import-direction-exception: socket event callbacks have no hook context, store writes stay at the socket edge
 import {
@@ -369,7 +369,7 @@ export function setChatSocketContext(options: {
 export function acquireChatSocket(): ChatSocket | null {
   const hadSocket = Boolean(getChatSocketConnection());
   const socket = acquireChatSocketConnection({
-    apiUrl: url,
+    apiUrl: ENV.SOCKET_URL,
     accessTokenCookie: STORAGE_KEYS.ACCESS_TOKEN,
   });
   if (!socket) {

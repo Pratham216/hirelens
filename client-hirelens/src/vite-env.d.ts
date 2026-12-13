@@ -7,6 +7,7 @@ interface ViteTypeOptions {
 interface ImportMetaEnv {
   readonly VITE_APP_ENV: string;
   readonly VITE_API_URL: string;
+  readonly VITE_SOCKET_URL?: string;
   readonly VITE_MAINTENANCE_MODE: string;
   readonly VITE_GOOGLE_CLIENT_ID?: string;
   readonly VITE_POSTHOG_KEY: string;

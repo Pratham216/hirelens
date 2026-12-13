@@ -13,6 +13,11 @@ function parseBoolean(
   return value.toLowerCase() === "true";
 }
 
+// Cloudflare Pages Functions cannot proxy WebSockets, so with a same-origin
+// API the live sockets (chat, job updates) connect to the API host directly.
+const SAME_ORIGIN_SOCKET_URL = "https://hirelens-api-5xe7.onrender.com";
+const isSameOriginApi = getEnv("VITE_API_URL") === "same-origin";
+
 export const ENV = {
   MODE: import.meta.env.MODE,
   IS_DEV: import.meta.env.DEV,
@@ -23,10 +28,15 @@ export const ENV = {
 
   MAINTENANCE_MODE: parseBoolean(getEnv("VITE_MAINTENANCE_MODE"), false),
 
-  API_URL:
-    getEnv("VITE_API_URL") === "same-origin"
-      ? window.location.origin
-      : getEnv("VITE_API_URL", "http://localhost:8000"),
+  API_URL: isSameOriginApi
+    ? window.location.origin
+    : getEnv("VITE_API_URL", "http://localhost:8000"),
+
+  SOCKET_URL:
+    getEnv("VITE_SOCKET_URL") ||
+    (isSameOriginApi
+      ? SAME_ORIGIN_SOCKET_URL
+      : getEnv("VITE_API_URL", "http://localhost:8000")),
 
   POSTHOG: {
     KEY: getEnv("VITE_POSTHOG_KEY", ""),
