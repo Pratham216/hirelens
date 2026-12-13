@@ -54,11 +54,16 @@ export function collectSkillsByPriority(allSkills: SkillItem[]) {
 export function collectAllSkills(
   cvGrading: CvGradingSnake | null | undefined
 ): SkillItem[] {
+  const tag = (items: SkillItem[] | undefined, category: SkillItem["category"]) =>
+    (items ?? []).map((item) => ({ ...item, category }));
   return [
-    ...(cvGrading?.experience ?? []),
-    ...(cvGrading?.technicalSkills ?? cvGrading?.technical_skills ?? []),
-    ...(cvGrading?.education ?? []),
-    ...(cvGrading?.softSkills ?? cvGrading?.soft_skills ?? []),
+    ...tag(cvGrading?.experience, "experience"),
+    ...tag(
+      cvGrading?.technicalSkills ?? cvGrading?.technical_skills,
+      "technicalSkills"
+    ),
+    ...tag(cvGrading?.education, "education"),
+    ...tag(cvGrading?.softSkills ?? cvGrading?.soft_skills, "softSkills"),
   ];
 }
 

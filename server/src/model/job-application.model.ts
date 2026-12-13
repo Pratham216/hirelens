@@ -185,6 +185,22 @@ const jobApplicationSchema = new mongoose.Schema(
       default: [],
     },
 
+    /** Fields HR corrected by hand (name, email, phone, linkedin, experience, skills). */
+    hrEditedFields: {
+      type: [String],
+      default: undefined,
+    },
+    /** AI-suggested interview questions, generated on request by HR. */
+    interviewQuestions: {
+      type: Object,
+      default: undefined,
+    },
+    hrEditedAt: {
+      type: Date,
+    },
+    hrEditedBy: {
+      type: String,
+    },
     cvGrading: {
       type: CVGradingSchema,
       default: undefined,

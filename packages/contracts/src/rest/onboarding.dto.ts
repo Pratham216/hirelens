@@ -281,3 +281,61 @@ export interface JobPostingRequest {
 export interface JobPostingResponse {
   data: string;
 }
+
+/** HR corrections to the details extracted from a resume. Only sent fields change. */
+export const updateCandidateDetailsSchema = z
+  .object({
+    name: z.string().trim().min(1).max(120).optional(),
+    email: z.string().trim().toLowerCase().email().max(254).optional(),
+    phone: z
+      .string()
+      .trim()
+      .max(40)
+      .regex(/^[+\d][\d\s()-]*$/, "Use digits, spaces, +, - or brackets")
+      .or(z.literal(""))
+      .optional(),
+    linkedin: z
+      .string()
+      .trim()
+      .max(300)
+      .regex(/linkedin\.com\//i, "Must be a LinkedIn URL")
+      .or(z.literal(""))
+      .optional(),
+    experienceYears: z.number().int().min(0).max(60).optional(),
+    experienceMonths: z.number().int().min(0).max(11).optional(),
+    skills: z.array(z.string().trim().min(1).max(60)).max(40).optional(),
+  })
+  .strict()
+  .refine((value) => Object.keys(value).length > 0, {
+    message: "Nothing to update",
+  });
+export type UpdateCandidateDetailsBody = z.infer<
+  typeof updateCandidateDetailsSchema
+>;
+
+export const CANDIDATE_RATING_CATEGORIES = [
+  "experience",
+  "technicalSkills",
+  "education",
+  "softSkills",
+] as const;
+export const CANDIDATE_RATING_CRITERIA = [
+  "Exceeds",
+  "Meets",
+  "Partial",
+  "Does Not Meet",
+] as const;
+
+/** HR override of the AI rating for one requirement. */
+export const overrideCandidateRatingSchema = z
+  .object({
+    category: z.enum(CANDIDATE_RATING_CATEGORIES),
+    skill: z.string().trim().min(1).max(300),
+    criteria: z.enum(CANDIDATE_RATING_CRITERIA),
+    /** Revert to the AI's original rating instead of setting criteria. */
+    reset: z.boolean().optional(),
+  })
+  .strict();
+export type OverrideCandidateRatingBody = z.infer<
+  typeof overrideCandidateRatingSchema
+>;

@@ -18,6 +18,18 @@ export const CVGradingSkillSchema = new mongoose.Schema(
     tailored_actionable: { type: [String] },
     task_action_result: { type: [String] },
     missing_elements: { type: [String] },
+    /** Set when HR overrides the AI rating; keeps the AI's original value. */
+    hr_override: {
+      type: new mongoose.Schema(
+        {
+          original_criteria: { type: String },
+          by: { type: String },
+          at: { type: Date },
+        },
+        { _id: false }
+      ),
+      required: false,
+    },
   },
   { _id: false }
 );

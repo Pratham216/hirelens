@@ -65,6 +65,14 @@ const transformApiResponseToCandidateData = (
     mobile,
     summary: profileDetails?.summary || "",
     skills: getTopTechnicalSkills(profileDetails),
+    extractedSkills:
+      profileDetails?.technical_skill ??
+      (data as { technicalSkill?: string[] }).technicalSkill ??
+      [],
+    hrEditedFields: (data as { hrEditedFields?: string[] }).hrEditedFields,
+    interviewQuestions: (
+      data as { interviewQuestions?: CandidateData["interviewQuestions"] }
+    ).interviewQuestions,
     aiInterviewSummary,
     aiInterviewDetails,
     applyOn: data.createdAt

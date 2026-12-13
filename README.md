@@ -31,9 +31,9 @@ HireLens helps HR teams compare resumes against a job's requirements. It reads e
 | # | Requirement | Status | Where in the app |
 |---|---|---|---|
 | 1 | HR login and dashboard | Done | `/signin` (email and password with email OTP for new accounts, or Google), then `/dashboard` |
-| 2 | Create and manage jobs with required skills and experience | Done (create, edit, close, reopen) | Jobs, then Post a job: upload or paste a JD, review the extracted requirements and set each one's priority |
+| 2 | Create and manage jobs with required skills and experience | Done (create, edit, close, reopen, delete) | Jobs, then Post a job: upload or paste a JD, review the extracted requirements and set each one's priority |
 | 3 | PDF resume upload | Done (PDF and Word) | A job's page, then Upload resumes. Files go straight from the browser to object storage through a short-lived signed URL |
-| 4 | Extract name, contact, experience, skills | Done | Candidate panel: name, email, phone, LinkedIn, years of experience, latest role, education, skills |
+| 4 | Extract name, contact, experience, skills | Done | Candidate panel: name, email, phone, LinkedIn, years of experience, latest role, education, skills. HR can correct any of these with **Edit details** |
 | 5 | Matched and missing skills | Done | Candidate panel, **Requirement match**: each requirement shows Exceeds, Meets, Partial or Missing, grouped by priority |
 | 6 | Candidate profiles and status | Done | Candidate panel. HR changes the stage from the stage menu; the app never changes it automatically |
 | 7 | Search and filter by job, skills and status | Done | Each job has its own candidate list, with stage filters. The search box matches name, email, employer and **skills** (skills found in the resume, or requirements the AI rated as met) |
@@ -45,8 +45,8 @@ HireLens helps HR teams compare resumes against a job's requirements. It reads e
 |---|---|
 | Duplicate resume detection | Done: same email already on the job, same person twice in one upload batch, or same file name. Backed by a unique database index on job + email |
 | Transparent skills-match % | Partial: the formula is fixed and explained below; HR controls each requirement's priority, which changes its weight. There is no configurable threshold |
-| Role-specific interview questions | Not built |
-| HR can correct extracted data and match results | Not built. HR can add comments and flag a candidate for review instead |
+| Role-specific interview questions | Done: **Interview questions** in the candidate panel. Generated per candidate from the job's requirements and this resume's evidence and gaps, each with what to listen for |
+| HR can correct extracted data and match results | Done: **Edit details** corrects the extracted fields; each requirement's rating can be changed from its dropdown, the score recalculates, the AI's original rating stays visible with an Undo, and the candidate is marked "Edited by HR" |
 
 ---
 
@@ -62,12 +62,14 @@ PDF resume ──► text extraction ──► resume parsing (gpt-4.1-mini) ─
                          requirements + resume ──► grading (GRADING_MODEL) ──► per-requirement rating + evidence
                                                                          │
                                          ratings ──► summary (gpt-4o-mini) ──► neutral, evidence-based overview
+                                         ratings + evidence ──► interview questions (gpt-4o-mini, on request)
 ```
 
 1. **JD analysis.** The job description is turned into a list of requirements (experience, technical skills, education, soft skills), each with a priority: Very Important, Important or Good to Have. HR reviews this list and can change it before the job is saved.
 2. **Resume parsing.** The resume text is extracted from the PDF (with an image fallback for scanned PDFs) and parsed into structured fields with a strict JSON schema, so the model can only return the fields we expect.
 3. **Grading.** For every requirement, the model must return a rating (Exceeds, Meets, Partial, Does Not Meet), the **evidence** from the resume that supports it, and the parts of the requirement the resume does not show. These are also schema-validated.
 4. **Summary.** A short summary of experience, technical skills and soft skills, plus an overall overview of the main evidence and gaps. The prompt explicitly forbids saying whether the candidate is a fit or recommending a hiring decision.
+5. **Interview questions (on request).** From each requirement's rating, evidence and gaps, the model writes 5 to 8 questions: verify claimed strengths with specific examples, and give the candidate a fair chance on gaps. The prompt forbids questions about personal characteristics (age, gender, family, religion, health and so on), invented facts, and hiring recommendations.
 
 Grading and summaries run in a background queue (BullMQ on Redis), so uploading many resumes does not block the page. The candidate list updates live over a WebSocket as results arrive.
 
@@ -91,6 +93,7 @@ The score is a reading aid. The candidate list is sorted by application date by 
 
 - **No automatic decisions.** Code never sets a candidate's stage; only an HR action does. The list is not ranked by default. The summary prompt forbids fit or hiring recommendations.
 - **Explainability.** Every requirement shows its rating, the resume evidence, and what is missing, so HR can check the AI's reasoning instead of trusting a number.
+- **HR has the last word.** HR can correct extracted details and override any rating. Overrides keep the AI's original value next to it, record who changed it, and can be undone.
 - **Access control.** All candidate and job routes require a signed-in user. Candidate profiles and resume files are only returned to the owner of the job (or their organisation). File links are short-lived signed URLs, issued only after an ownership check.
 - **Sessions.** Short-lived JWT access tokens and refresh tokens in httpOnly cookies. Login attempts are rate-limited and repeated failures lock the account temporarily.
 - **Secrets.** All API keys live on the server only. The frontend only gets public values (API base URL, Google client ID). No `.env` file is committed; see `client-hirelens/.env.example`.
@@ -234,19 +237,17 @@ Pushing to `main` redeploys both the frontend and the API.
 ## AI tools used
 
 - **Claude Code (Anthropic)**: my main coding assistant. I used it to plan the scope against the brief, write and refactor features (merged sign-in and sign-up, Google sign-in, evidence display, skill search, the access-control fixes), debug the deployment (Render build caching, the MongoDB TLS setting, Backblaze CORS), audit the app against the acceptance checklist and draft this README. I reviewed, tested and can explain every change.
-- **OpenAI models inside the product**: gpt-4o (JD analysis), gpt-4.1-mini (resume parsing), the grading model set by `GRADING_MODEL`, and gpt-4o-mini (summaries).
+- **OpenAI models inside the product**: gpt-4o (JD analysis), gpt-4.1-mini (resume parsing), the grading model set by `GRADING_MODEL`, and gpt-4o-mini (summaries and interview questions).
 
 ---
 
 ## Known limitations and assumptions
 
-- **Not built:** interview-question generation, and editing extracted fields or overriding a match result.
+- **Corrections:** HR can fix extracted fields and override ratings, but editing work history and education entries line by line is not supported, and an edit does not re-run the AI evaluation.
 - **Match percentage:** the points table is fixed; HR controls the weights only through each requirement's priority, and there is no pass threshold (on purpose, to avoid automatic cut-offs).
 - **Duplicate detection** is by email, by person within one upload batch, and by file name, not by comparing resume content.
-- **Deleting a job** has an API route but no button in the app; jobs can be closed instead.
 - **AI accuracy:** extraction and ratings can be wrong, especially for unusual resume layouts or scanned PDFs. That is why the evidence is shown next to every rating.
 - **Free-tier hosting:** the API sleeps when idle and takes up to about 50 seconds to wake. Background grading uses the same small instance, so large batches take a while.
-- **Google sign-in** is in Google's testing mode, so only accounts added as test users can use it. Email and password sign-in works for everyone.
 - **Demo data:** the resume files of the seeded demo candidates are not in the deployed storage, so their resume preview may not open; their parsed data and grading are present.
 - **Features outside this brief** (for example the talent pool across jobs and team chat) still work but were not the focus of this submission.
 - **Assumptions:** one HR user owns the jobs they create; English-language resumes; PDF or Word files up to the upload size limit.

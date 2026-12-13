@@ -26,6 +26,9 @@ const SLIM_SKILL_KEYS = [
   "keyword",
   "shortFormOfSkill",
   "short_form_of_skill",
+  "detailed_evidence",
+  "missing_elements",
+  "hr_override",
 ] as const;
 
 function slimCvGradingSkill(skill: unknown): Record<string, unknown> | null {

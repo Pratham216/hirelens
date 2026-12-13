@@ -54,7 +54,11 @@ export interface ApiResponse {
     aiInterviewLink?: string;
     aiInterviewReminderCount?: number;
     aiInterviewReminderLastSentAt?: string;
-    resumeParsedData?: {
+    /** Fields HR corrected by hand. */
+  hrEditedFields?: string[];
+  /** Full skills list extracted from the resume (for editing). */
+  extractedSkills?: string[];
+  resumeParsedData?: {
       resume?: {
         About?: {
           Mobile?: string[];
@@ -169,6 +173,9 @@ export interface CandidateData {
   sourcedFrom?: string;
   isImported?: boolean;
   appliedJobs?: AppliedJob[];
+  hrEditedFields?: string[];
+  extractedSkills?: string[];
+  interviewQuestions?: InterviewQuestions | null;
   resumeParsedData?: {
     resume?: {
       About?: {
@@ -226,6 +233,10 @@ export interface SkillItem {
   detailed_evidence?: string;
   /** Parts of the requirement the resume doesn't show. */
   missing_elements?: string[];
+  /** Which cvGrading list the item came from (set on the client). */
+  category?: "experience" | "technicalSkills" | "education" | "softSkills";
+  /** Present when HR changed the AI rating; keeps the AI's original. */
+  hr_override?: { original_criteria?: string; by?: string; at?: string };
 }
 
 export interface SkillCategory {
@@ -292,3 +303,15 @@ interface AppliedJob {
   ownerFavorited?: boolean;
 }
 
+
+export interface InterviewQuestion {
+  requirement: string;
+  focus: "verify_strength" | "probe_gap" | "clarify_partial" | string;
+  question: string;
+  listen_for: string;
+}
+
+export interface InterviewQuestions {
+  questions: InterviewQuestion[];
+  generatedAt?: string;
+}

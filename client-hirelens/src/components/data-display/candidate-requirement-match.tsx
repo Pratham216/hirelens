@@ -1,5 +1,12 @@
 import { cn } from "@hirelens/client-utils/cn";
+import { useQueryClient } from "@tanstack/react-query";
 import { Check, CheckCheck, X } from "lucide-react";
+import { useState } from "react";
+import {
+  correctionErrorMessage,
+  overrideCandidateRating,
+} from "@/services/candidate-profile/candidate-corrections.service";
+import { notify } from "@/services/notify";
 import type { SkillCategory, SkillItem } from "@/types/candidate-profile";
 import { getSkillDisplayText } from "@/utils/format/jd-format";
 import { getSkillKey } from "@/utils/map/params";
@@ -74,7 +81,98 @@ function SkillEvidence({ item }: { item: SkillItem }) {
   );
 }
 
-function GroupBlock({ title, hint, skills }: Omit<Group, "key">) {
+const CRITERIA = ["Exceeds", "Meets", "Partial", "Does Not Meet"] as const;
+const CRITERIA_LABEL: Record<string, string> = {
+  Exceeds: "Exceeds",
+  Meets: "Meets",
+  Partial: "Partial",
+  "Does Not Meet": "Missing",
+};
+
+/** Shows the rating; HR can change it. The AI's original rating is kept and shown. */
+function RatingControl({
+  candidateId,
+  item,
+  pillClass,
+}: {
+  candidateId?: string;
+  item: SkillItem;
+  pillClass: string;
+}) {
+  const queryClient = useQueryClient();
+  const [saving, setSaving] = useState(false);
+  const current = item.criteria || "Does Not Meet";
+  const original = item.hr_override?.original_criteria;
+  const skill = item.skill;
+
+  if (!(candidateId && skill && item.category)) {
+    return (
+      <span className={cn("shrink-0 font-medium text-xs", pillClass)}>
+        {CRITERIA_LABEL[current] ?? current}
+      </span>
+    );
+  }
+
+  const save = async (criteria: string, reset = false) => {
+    setSaving(true);
+    try {
+      await overrideCandidateRating(candidateId, {
+        category: item.category as NonNullable<SkillItem["category"]>,
+        skill,
+        criteria: criteria as (typeof CRITERIA)[number],
+        ...(reset ? { reset: true } : {}),
+      });
+      await queryClient.invalidateQueries();
+      notify.success(reset ? "AI rating restored" : "Rating updated by HR");
+    } catch (error) {
+      notify.error(correctionErrorMessage(error, "Couldn't update the rating."));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="flex shrink-0 flex-col items-end gap-0.5">
+      <select
+        aria-label={`Rating for ${skill}`}
+        className={cn(
+          "cursor-pointer rounded-md border border-transparent bg-transparent py-0.5 pr-1 text-right font-medium text-xs hover:border-border focus:border-signal-500 focus:outline-none disabled:opacity-50",
+          pillClass
+        )}
+        disabled={saving}
+        onChange={(e) => save(e.target.value)}
+        title="Change the rating if the AI got it wrong"
+        value={current}
+      >
+        {CRITERIA.map((c) => (
+          <option key={c} value={c}>
+            {CRITERIA_LABEL[c]}
+          </option>
+        ))}
+      </select>
+      {original ? (
+        <span className="text-[11px] text-warning-700">
+          HR override · AI said {CRITERIA_LABEL[original] ?? original}{" "}
+          <button
+            className="underline hover:text-fg"
+            disabled={saving}
+            onClick={() => save(original, true)}
+            type="button"
+          >
+            Undo
+          </button>
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+function GroupBlock({
+  title,
+  hint,
+  skills,
+  candidateId,
+}: Omit<Group, "key"> & { candidateId?: string }) {
   const rows = rowsOf(skills);
   const total = rows.length;
   const met = rows.filter((r) => r.verdict !== "notMeet").length;
@@ -133,9 +231,11 @@ function GroupBlock({ title, hint, skills }: Omit<Group, "key">) {
                     </span>
                     <SkillEvidence item={item} />
                   </div>
-                  <span className={cn("shrink-0 font-medium text-xs", v.pill)}>
-                    {item.criteria === "Partial" ? "Partial" : v.label}
-                  </span>
+                  <RatingControl
+                    candidateId={candidateId}
+                    item={item}
+                    pillClass={v.pill}
+                  />
                 </li>
               );
             })}
@@ -151,10 +251,12 @@ function GroupBlock({ title, hint, skills }: Omit<Group, "key">) {
 }
 
 export function CandidateRequirementMatch({
+  candidateId,
   mustHave,
   important,
   goodToHave,
 }: {
+  candidateId?: string;
   mustHave: SkillCategory;
   important: SkillCategory;
   goodToHave: SkillCategory;
@@ -171,7 +273,7 @@ export function CandidateRequirementMatch({
         <div>
           <h3 className="font-semibold text-fg text-base">Requirement match</h3>
           <p className="text-fg-muted text-xs">
-            AI-assessed from the resume. Check the evidence before deciding.
+            AI-assessed from the resume. Check the evidence; change a rating if it's wrong.
           </p>
         </div>
         <div className="flex items-center gap-3 text-fg-muted text-xs">
@@ -185,7 +287,7 @@ export function CandidateRequirementMatch({
       </header>
       <div className="divide-y divide-border px-5 py-5">
         {groups.map(({ key, ...group }) => (
-          <GroupBlock key={key} {...group} />
+          <GroupBlock candidateId={candidateId} key={key} {...group} />
         ))}
       </div>
     </section>

@@ -54,6 +54,10 @@ const PROFILE_RESPONSE_KEYS = [
   "appliedJobs",
   "actualInterviewEmail",
   "applicationNumber",
+  "linkedin",
+  "hrEditedFields",
+  "hrEditedAt",
+  "interviewQuestions",
 ] as const;
 
 export function shapeCandidateProfileResponse(
