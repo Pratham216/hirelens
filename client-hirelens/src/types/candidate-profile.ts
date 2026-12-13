@@ -222,6 +222,10 @@ export interface SkillItem {
   keyword?: string;
   criteria?: string;
   priority?: string;
+  /** What the AI found in the resume for this requirement. */
+  detailed_evidence?: string;
+  /** Parts of the requirement the resume doesn't show. */
+  missing_elements?: string[];
 }
 
 export interface SkillCategory {

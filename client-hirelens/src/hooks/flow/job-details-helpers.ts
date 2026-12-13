@@ -87,8 +87,10 @@ export function useJobDetailsPagination(isClient?: boolean) {
     [isClient, pagination]
   );
 
+  // Newest applicants first. HireLens never orders candidates by AI score
+  // unless HR chooses to sort by that column (decision support only).
   const [sorting, setSorting] = useState<SortingState>([
-    { id: "aiScore", desc: true },
+    { id: "DateApplied", desc: true },
   ]);
 
   return {

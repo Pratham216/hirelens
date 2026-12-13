@@ -37,6 +37,7 @@ export const getFlaggedCandidateJson = asyncHandler(
     const payload = await getFlaggedCandidateLogJson({
       id,
       type,
+      requesterEmail: authedUser(res).email ?? "",
     });
 
     sendJsonDownload(res, payload);

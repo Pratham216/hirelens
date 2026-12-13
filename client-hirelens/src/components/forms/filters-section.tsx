@@ -74,7 +74,11 @@ export const FiltersSection: FC<FiltersSectionProps> = ({
         "flex flex-row flex-wrap items-center justify-end gap-3"
       )}
     >
-      <SearchInput onChange={setSearchTerm} value={localSearchTerm} />
+      <SearchInput
+        onChange={setSearchTerm}
+        placeholder="Search by name, email or skill (e.g. React)"
+        value={localSearchTerm}
+      />
 
       {!isClient && (
         <CandidateTypeDropdown

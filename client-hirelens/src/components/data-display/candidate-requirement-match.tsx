@@ -48,6 +48,32 @@ function rowsOf(skills: SkillCategory) {
   );
 }
 
+function SkillEvidence({ item }: { item: SkillItem }) {
+  const evidence = item.detailed_evidence?.trim();
+  const missing = (item.missing_elements ?? [])
+    .map((m) => m.trim())
+    .filter(Boolean);
+  if (!(evidence || missing.length)) {
+    return null;
+  }
+  return (
+    <div className="mt-1 space-y-1">
+      {evidence ? (
+        <p className="text-fg-muted text-xs leading-relaxed">
+          <span className="font-medium text-fg/80">Evidence: </span>
+          {evidence}
+        </p>
+      ) : null}
+      {missing.length ? (
+        <p className="text-danger-600 text-xs leading-relaxed">
+          <span className="font-medium">Not shown in resume: </span>
+          {missing.join("; ")}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function GroupBlock({ title, hint, skills }: Omit<Group, "key">) {
   const rows = rowsOf(skills);
   const total = rows.length;
@@ -98,14 +124,17 @@ function GroupBlock({ title, hint, skills }: Omit<Group, "key">) {
                   >
                     <v.Icon aria-hidden="true" className="h-3 w-3" strokeWidth={2.5} />
                   </span>
-                  <span
-                    className="min-w-0 flex-1 text-fg text-sm leading-snug"
-                    title={item.skill || item.name || ""}
-                  >
-                    {getSkillDisplayText(item)}
-                  </span>
+                  <div className="min-w-0 flex-1">
+                    <span
+                      className="block text-fg text-sm leading-snug"
+                      title={item.skill || item.name || ""}
+                    >
+                      {getSkillDisplayText(item)}
+                    </span>
+                    <SkillEvidence item={item} />
+                  </div>
                   <span className={cn("shrink-0 font-medium text-xs", v.pill)}>
-                    {v.label}
+                    {item.criteria === "Partial" ? "Partial" : v.label}
                   </span>
                 </li>
               );
@@ -139,7 +168,12 @@ export function CandidateRequirementMatch({
   return (
     <section className="rounded-2xl border border-border bg-white">
       <header className="flex items-center justify-between border-border border-b px-5 py-4">
-        <h3 className="font-semibold text-fg text-base">Requirement match</h3>
+        <div>
+          <h3 className="font-semibold text-fg text-base">Requirement match</h3>
+          <p className="text-fg-muted text-xs">
+            AI-assessed from the resume. Check the evidence before deciding.
+          </p>
+        </div>
         <div className="flex items-center gap-3 text-fg-muted text-xs">
           {ORDER.map((verdict) => (
             <span className="inline-flex items-center gap-1.5" key={verdict}>

@@ -18,9 +18,11 @@ export function flagCandidateForReviewFlow(input: {
 export function getFlaggedCandidateLogJson(input: {
   id: string | undefined;
   type: unknown;
+  requesterEmail: string;
 }): Promise<Awaited<ReturnType<typeof findFlaggedCandidateLogJsonPayload>>> {
   return findFlaggedCandidateLogJsonPayload({
     id: input.id,
     type: input.type,
+    requesterEmail: input.requesterEmail,
   });
 }

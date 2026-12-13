@@ -172,11 +172,20 @@ const buildSearchCondition = (
   }
   const escapedSearch = escapeRegExp(normalizedSearch);
   const searchRegex = new RegExp(escapedSearch, "i");
+  // Skill search: a skill extracted from the resume, or a job requirement
+  // the AI rated as met by the resume evidence (not "Partial"/"Does Not Meet").
+  const metSkill = {
+    $elemMatch: { skill: searchRegex, criteria: { $in: ["Meets", "Exceeds"] } },
+  };
   return {
     $or: [
       ...SEARCH_FIELDS.map((field) => ({ [field]: searchRegex })),
       { yearsOfExperienceText: searchRegex },
       { monthsOfExperienceText: searchRegex },
+      { technicalSkill: searchRegex },
+      { "cvGrading.technicalSkills": metSkill },
+      { "cvGrading.experience": metSkill },
+      { "cvGrading.softSkills": metSkill },
     ],
   };
 };
@@ -201,6 +210,13 @@ export const JOB_DETAILS_FILTER_PROJECTION: PipelineStage.Project = {
     "cvGrading.profile_details.education_degree_and_field_name": 1,
     "resumeParsedData.educationDetails": 1,
     "resumeParsedData.experienceDetails": 1,
+    technicalSkill: 1,
+    "cvGrading.technicalSkills.skill": 1,
+    "cvGrading.technicalSkills.criteria": 1,
+    "cvGrading.experience.skill": 1,
+    "cvGrading.experience.criteria": 1,
+    "cvGrading.softSkills.skill": 1,
+    "cvGrading.softSkills.criteria": 1,
     yearsOfExperience: 1,
     monthsOfExperience: 1,
     experienceMonths: 1,

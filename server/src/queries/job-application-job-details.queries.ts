@@ -88,7 +88,7 @@ export const buildJobExportMatchPipeline = (
           _id: { $in: idList.map((v) => new mongoose.Types.ObjectId(v)) },
         },
       },
-      { $sort: { screeningScore: -1, createdAt: 1, _id: 1 } },
+      { $sort: { createdAt: -1, _id: 1 } },
     ];
   }
 
@@ -103,7 +103,7 @@ export const buildJobExportMatchPipeline = (
     buildEffectiveExperienceAddFields(),
     buildSalaryAddFields(),
     { $match: query },
-    { $sort: { screeningScore: -1, createdAt: 1, _id: 1 } },
+    { $sort: { createdAt: -1, _id: 1 } },
   ];
 };
 

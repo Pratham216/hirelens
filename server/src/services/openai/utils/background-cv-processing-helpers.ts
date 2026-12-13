@@ -55,7 +55,9 @@ export const generateSummaryBackground = async (
         For example:
         "Palak showcases strong analytical, problem-solving, and collaboration skills, aligning well with the role's requirements." 
         
-        OverAll Suggestion: Also suggest if the candidate is a good fit for the role or not.  (STRICT word limit: 35-40 words)`,
+        Overall: A neutral overview of the strongest evidence and the most important gaps against the JD. Do NOT say whether the candidate is a fit, and do NOT recommend hiring, shortlisting, rejecting or ranking. HireLens is decision support only; the HR user decides. (STRICT word limit: 35-40 words)
+
+        Return the items in this order: Experience, Technical Skills, Soft Skills, Overall.`,
       },
     ],
     response_format: zodResponseFormat(CVSummaryResponse, "cvSummary"),

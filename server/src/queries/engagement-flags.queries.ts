@@ -47,11 +47,15 @@ function selectFlaggedLogPayload(
 export async function findFlaggedCandidateLogJsonPayload(params: {
   id: string | undefined;
   type: unknown;
+  requesterEmail: string;
 }): Promise<unknown> {
-  const { id, type } = params;
-  const log = await FlaggedCandidateLog.findById(id, null, {
-    lean: true,
-  }).orFail();
+  const { id, type, requesterEmail } = params;
+  // Only the HR user who flagged the candidate can download this data.
+  const log = await FlaggedCandidateLog.findOne(
+    { _id: id, flaggedBy: requesterEmail },
+    null,
+    { lean: true }
+  ).orFail();
 
   return selectFlaggedLogPayload(log, type);
 }

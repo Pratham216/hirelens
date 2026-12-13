@@ -17,7 +17,7 @@ import {
 } from "@hirelens/contracts/rest-dashboard";
 import { applicationPipelineParamsSchema } from "@hirelens/contracts/rest-tasks";
 import { registerTalentPoolCandidateRoutes } from "@router/dashboard/candidates-talent-pool.router";
-import { authedRoute, publicRoute } from "@utils/authed-route.util";
+import { authedRoute } from "@utils/authed-route.util";
 import { Router } from "express";
 
 const router = Router();
@@ -47,7 +47,7 @@ authedRoute(
   { body: flagCandidateSchema },
   flagCandidate
 );
-publicRoute(
+authedRoute(
   router,
   "get",
   "/candidate/flagged-log/:id/json/:type",
