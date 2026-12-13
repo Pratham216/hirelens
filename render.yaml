@@ -7,8 +7,8 @@ services:
     plan: free
     region: singapore
     rootDir: .
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter server build
-    startCommand: cd server && pnpm start
+    buildCommand: npx -y pnpm@12.11.2 install --frozen-lockfile && npx -y pnpm@12.11.2 --filter server build
+    startCommand: cd server && node --import tsx dist/bin.js
     healthCheckPath: /api/v1/health
     autoDeploy: true
     envVars:
