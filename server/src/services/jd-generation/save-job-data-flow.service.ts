@@ -8,7 +8,6 @@ import {
 } from "@queries/job-description-job-posting.queries";
 import { saveCompanyScopedJob } from "@queries/save-company-scoped-job.queries";
 
-import { assertCanCreateJobPosting } from "../job-posting/assert-job-posting-limit.util";
 import {
   buildJobDescriptionToSave,
   extractJobPostingPayload,
@@ -63,7 +62,6 @@ export async function runPostJobDataFlow(input: {
     if (existingJob.status !== "drafted") {
       return existingJob._id.toString();
     }
-    await assertCanCreateJobPosting(userId);
     Object.assign(existingJob, jobDescriptionToSave);
     existingJob.status = "active";
     await ensureJobCode(existingJob);
@@ -71,8 +69,6 @@ export async function runPostJobDataFlow(input: {
 
     return existingJob._id.toString();
   }
-
-  await assertCanCreateJobPosting(userId);
 
   const jobDescriptionModel = createJobDescription(jobDescriptionToSave);
   await ensureJobCode(jobDescriptionModel);
